@@ -1,0 +1,2133 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://asec-team.github.io/FortRoute/API/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../Security/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>API - ASEC - FortRoute Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="purple" data-md-color-accent="light-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ASEC - FortRoute Docs" class="md-header__button md-logo" aria-label="ASEC - FortRoute Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v.67l-2.5-1.11-6.5 2.88V15H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h8c.06 2.25 1 4.4 2.46 6H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M8 5h1V3H8zm0 8h1v-2H8zm0 8h1v-2H8zM4 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2zm13.5-7 4.5 2v3c0 2.78-1.92 5.37-4.5 6-2.58-.63-4.5-3.22-4.5-6v-3zm0 1.94L15 15.06v2.66c0 1.54 1.07 2.98 2.5 3.34z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ASEC - FortRoute Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="purple" data-md-color-accent="light-purple"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="light-purple"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ASEC-Team/FortRoute" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ASEC-Team/FortRoute
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  FortRoute
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Serialization/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Serialization
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Usages/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usages
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ASEC - FortRoute Docs" class="md-nav__button md-logo" aria-label="ASEC - FortRoute Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v.67l-2.5-1.11-6.5 2.88V15H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h8c.06 2.25 1 4.4 2.46 6H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M8 5h1V3H8zm0 8h1v-2H8zm0 8h1v-2H8zM4 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2zm13.5-7 4.5 2v3c0 2.78-1.92 5.37-4.5 6-2.58-.63-4.5-3.22-4.5-6v-3zm0 1.94L15 15.06v2.66c0 1.54 1.07 2.98 2.5 3.34z"/></svg>
+
+    </a>
+    ASEC - FortRoute Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ASEC-Team/FortRoute" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ASEC-Team/FortRoute
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FortRoute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Module
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Module">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .route()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .use()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .connect()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .disconnect()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isconnected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .isConnected()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autoconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .autoConnect()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aggregate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .aggregate()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replicatestatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .replicateStatus()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .mocking()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .threshold()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ratelimit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .ratelimit()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .timeout()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuitbreaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .circuitBreaker()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Route">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Connect()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Use()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Call()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#callasync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :CallAsync()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#callexcept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :CallExcept()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#callexceptasync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :CallExceptAsync()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throttlecall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :ThrottleCall()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mockcall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :MockCall()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mockcallasync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :MockCallAsync()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mockresponse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :MockResponse()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serverschema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :ServerSchema()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clientschema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :ClientSchema()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#threshold_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Threshold()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debounce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Debounce()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batchable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Batchable()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ratelimit_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :RateLimit()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cooldown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Cooldown()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeout_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Timeout()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Count()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isolate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Isolate()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuitbreaker_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :CircuitBreaker()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Player
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :SetStatus()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Reply()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Flag()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Drop()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Fail()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Next()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#success" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Success
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#took" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Took
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#promise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Promise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#andthen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .andThen()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .catch()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .finally()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#await" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .await()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .cancel()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signals-event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals &amp; Event Handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signals &amp; Event Handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onplayerflagged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .OnPlayerFlagged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oncircuitfailure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .OnCircuitFailure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oncircuitchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .OnCircuitChanged
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type Definitions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Type Definitions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routetype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RouteType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requesthandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RequestHandler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requestoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RequestOptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuitbreakeroptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CircuitBreakerOptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Usages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api">API</h1>
+<h2 id="core-module">Core Module</h2>
+<p>FortRoute system main module, from here you can configure policies shared across Routes.</p>
+<h3 id="route"><code>.route()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="nv">path</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">routeType</span><span class="p">:</span><span class="w"> </span><span class="nc">RouteType</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Route</span>
+</code></pre></div>
+Instantiates a <code>Route</code> object for the specified network path on the server, retrives it on the client.</p>
+<p>Remotes instances are automatically created in organized folders inside Routes, in ReplicatedStorage.</p>
+<div class="admonition info">
+<p class="admonition-title">Configuration First</p>
+<p>Calling any global configuration method after initializing routes will raise an error. Ensure all system configuration methods are executed before declaring or instantiating endpoint.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>path</code> <em>(string)</em>: The unique endpoint path identifying the route across the network boundary.</li>
+<li><code>routeType</code> <em>(<a href="#routetype">RouteType</a>, optional)</em>: Specifies the communication protocol model to handle (<code>"Event"</code> by default).</li>
+</ul>
+<p><strong>Returns:</strong> A <a href="#route"><code>Route</code></a> object configured to handle the specified communication protocol, ready to attach listeners or invoke transmissions.</p>
+<hr />
+<h3 id="use"><code>.use()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="nv">path</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">func</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestHandler</span><span class="p">,</span><span class="w"> </span><span class="nv">opt</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Self</span>
+</code></pre></div>
+Registers a global middleware that intercepts requests matching the specified path before they reach individual route middlewares or endpoints.
+Specific route middlewares can be defined using <a href="#use_1"><code>:Use()</code></a> on the route.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>path</code> <em>(string)</em>: The endpoint path pattern to intercept. Supports wildcard patterns (e.g., <code>/*</code>) to match all sub-routes under a specific path.</li>
+<li><code>func</code> <em>(<a href="#requesthandler">RequestHandler</a>)</em>: The middleware handler function executed when a request matches the path.</li>
+<li><code>opt</code> <em>(<a href="#requestoptions">RequestOptions</a>, optional)</em>: Configuration options modifying the middleware's execution behavior.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="connect"><code>.connect()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">connect</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Authorizes a player's connection to the network pipeline, allowing network requests to be processed by the server. This is useful for preventing early or invalid calls before player data loading or on-join setup tasks complete.</p>
+<div class="admonition info">
+<p class="admonition-title">Connection Deferred Execution</p>
+<p>If a player is not yet connected, outgoing requests sent from the client will yield and wait for a connection until timing out. The timeout timer resets once the connection is established.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Tampering Protection</p>
+<p>This feature does not prevent exploiters from intentionally triggering tampering checks. Ensure that your flagging logic and moderation systems cannot be bypassed or abused. (e.g., preventing ban overwrites caused by invalid network calls).</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>player</code> <em>(Player)</em>: The player to authorize for network communication.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="disconnect"><code>.disconnect()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">disconnect</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Revokes a player's network authorization, preventing subsequent requests from being sent or processed by the server pipeline.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tampering Protection</p>
+<p>This feature does not prevent exploiters from intentionally triggering tampering checks. Ensure that your flagging logic and moderation systems cannot be bypassed or abused (e.g., preventing ban overwrites caused by invalid network calls).</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>player</code> <em>(Player)</em>: The player whose network authorization is being revoked.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="isconnected"><code>.isConnected()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">isConnected</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span>
+</code></pre></div>
+Returns whether a specified player is currently authorized to send and receive requests over the network.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>player</code> <em>(Player)</em>: The player whose network connection status to check.</li>
+</ul>
+<p><strong>Returns:</strong> <em><code>boolean</code></em> — <code>true</code> if the player is authorized and connected; otherwise <code>false</code>.</p>
+<hr />
+<h3 id="autoconnect"><code>.autoConnect()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">autoConnect</span><span class="p">():</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Automatically connects players to the network as soon as they join. Recommended when no critical pre-connection tasks (e.g., data loading) are required.</p>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="aggregate"><code>.aggregate()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">aggregate</span><span class="p">():</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Enables network aggregation, switching system communication from individual Remotes to a single shared Remote per <a href="#routetype"><code>RouteType</code></a>.</p>
+<p>Calls are multiplexed at the Luau layer with minimal packet overhead (~1 byte). When enabled, this mode supports a maximum of <strong>256 distinct routes</strong> and allows batching requests across multiple routes of various <code>RouteType</code> instances (excluding <code>"Response"</code>).</p>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="replicatestatus"><code>.replicateStatus()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">replicateStatus</span><span class="p">():</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Enables status code replication across all routes. When active, responses include a status code indicating whether a call succeeded or failed, along with contextual meaning. (~2 bytes overhead)</p>
+<p>Status codes can be assigned using <a href="#setstatus"><code>:SetStatus()</code></a>. If disabled, all network calls automatically evaluate as successful on the invoking peer with default status code <code>200</code>.</p>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="mocking"><code>.mocking()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">mocking</span><span class="p">():</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Redirects every <a href="#call"><code>:Call()</code></a> and its derivates to local mock responses, see more details at <a href="#mockcall"><code>:MockCall()</code></a>, <a href="#mockcallasync"><code>:MockCallAsync()</code></a> and <a href="#mockresponse"><code>:MockResponse()</code></a>.</p>
+<p>Enables client-side mocking mode, removing the requirement for server-defined endpoints or middlewares. This allows the client to instantiate and mock routes independently for testing or isolated development. Use <a href="#mockresponse"><code>:MockResponse()</code></a> to set fallback data or handlers, and use <a href="#mockcall"><code>:MockCall()</code></a> to execute the local pipeline.</p>
+<p>Keep route definitions for <a href="#requestschema"><code>RequestSchema</code></a> and <a href="#responseschema"><code>ResponseSchema</code></a> to allow mock calls and requests to provide schema templates automatically.</p>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="threshold"><code>.threshold()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">threshold</span><span class="p">(</span><span class="nv">size</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">depth</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Sets the network bandwidth and payload threshold limits shared across all route requests. This global default can be overridden for individual endpoints using <a href="#threshold_1"><code>:Threshold()</code></a>.</p>
+<p>Implemented using custom modified <a href="https://github.com/PysephWasntAvailable/RemotePacketSizeCounter">PacketSizeCounter</a>.
+<strong>Parameters:</strong></p>
+<ul>
+<li><code>size</code> <em>(number)</em>: The maximum allowed size threshold for incoming payload data in bytes (defaults to <code>8192</code>).</li>
+<li><code>depth</code> <em>(number, optional)</em>: The maximum nesting depth permitted for serialized arguments (defaults to <code>32</code>).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="ratelimit"><code>.ratelimit()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">ratelimit</span><span class="p">(</span><span class="nv">rate</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">window</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Configures global rate-limiting rules to restrict how frequently endpoints can be invoked by a client. Calls across all routes are evaluated against this limit unless the route is isolated using <a href="#isolate"><code>:Isolate()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>rate</code> <em>(number)</em>: The maximum number of requests allowed within the defined time window.</li>
+<li><code>window</code> <em>(number, optional)</em>: The timeframe duration in seconds over which the rate limit is evaluated (defaults to <code>60</code>).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="timeout"><code>.timeout()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">timeout</span><span class="p">(</span><span class="nv">time</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Specifies the maximum duration to wait for a request to resolve before aborting execution.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>time</code> <em>(number)</em>: The timeout duration in seconds (defaults to <code>10</code>).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="circuitbreaker"><code>.circuitBreaker()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">circuitBreaker</span><span class="p">(</span><span class="nv">opt</span><span class="p">:</span><span class="w"> </span><span class="nc">CircuitBreakerOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Configures global fault-tolerance and circuit-breaking thresholds for route execution. Protects the network pipeline from cascading failures, timeouts, repeated invalid payloads by automatically tripping routes or users into a temporary cooldown state when error thresholds are exceeded. Enables it by default on every route excpet those who use <a href="#isolate"><code>:Isolate()</code></a>. This global default can be overridden for individual endpoints using <a href="#circuitbreaker_1"><code>:CircuitBreaker()</code></a>.</p>
+<p>Custom trip conditions can be appliead throught <a href="#fail"><code>Fail()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>opt</code> <em>(<a href="#circuitbreakeroptions">CircuitBreakerOptions</a>, optional)</em>: Configuration options for fine-tuning circuit breaker sensitivities and timeouts.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h2 id="route_1">Route</h2>
+<p>Routes represent a mirror for Roblox remotes, including many different comunication models.</p>
+<h3 id="connect_1"><code>:Connect()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="nv">func</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestHandler</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Registers an in-order execution endpoint for the route. Endpoints process incoming calls and are executed after all global system <a href="#use">middlewares</a> and route-specific <a href="#use_1">middlewares</a> have successfully passed using <a href="#next"><code>:Next()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>func</code> <em>(<a href="#requesthandler">RequestHandler</a>)</em>: The core callback function executed when the route is invoked.</li>
+<li><code>options</code> <em>(<a href="#requestoptions">RequestOptions</a>, optional)</em>: Execution settings and metadata for the endpoint.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="use_1"><code>:Use()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Use</span><span class="p">(</span><span class="nv">func</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestHandler</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Registers a route-level middleware. Middleware functions run after global system <a href="#use">middlewares</a> but before any route endpoints registered via <a href="#connect_1"><code>:Connect()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>func</code> <em>(<a href="#requesthandler">RequestHandler</a>)</em>: The middleware function to execute for incoming requests.</li>
+<li><code>options</code> <em>(<a href="#requestoptions">RequestOptions</a>, optional)</em>: Execution settings and metadata for the middleware.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="call"><code>:Call()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Call</span><span class="p">(</span><span class="nv">pba</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nc">Player</span><span class="p">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">true</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">Response</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span>
+</code></pre></div>
+Executes a synchronous, yielding network request across the route.</p>
+<p>On the <strong>Server</strong>, the first argument (<code>pba</code>) determines the target recipient(s):</p>
+<ul>
+<li>Passing a <code>Player</code> targets that specific client (mirrors <code>FireClient()</code>).</li>
+<li>Passing a table of <code>{Player}</code> targets multiple selected clients (mirrors <code>FireClient()</code>).</li>
+<li>Passing <code>true</code> broadcasts the request to all connected players (mirrors <code>FireAllClients()</code>).</li>
+</ul>
+<p>On the <strong>Client</strong>, the target argument is replaced with arbitrary request parameters (mirrors <code>FireServer()</code> or <code>InvokeServer()</code>).</p>
+<div class="admonition info">
+<p class="admonition-title">Arity &amp; Parameter Validation</p>
+<p>Call arguments must strictly adhere to the defined arity rules for all attached middlewares and the target endpoint—including optional parameters and variadic arguments. For details, see <a href="#requesthandler">RequestHandler</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Calls to Unexisting Endpoints</p>
+<p>Any call to a unexisting endpoint will result in a <code>3 : CRITICAL</code> flag to the calling player, <a href="#onplayerflagged"><code>.OnPlayerFlagged</code></a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Unsupported Target Modes for Response Routes</p>
+<p>Broadcasting (<code>true</code>) and multi-player target tables (<code>{Player}</code>) are <strong>not supported</strong> on <a href="#routetype"><code>RouteTypes</code></a> that expect a response. Attempting to use these target modes on a response endpoint will raise an error.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>pba</code> <em>({Player} | Player | true | any)</em>: Target recipient specification on the server, or the first argument payload when invoked on the client.</li>
+<li><code>...</code> <em>(any)</em>: Payload arguments passed to the route's handlers.</li>
+</ul>
+<p><strong>Returns:</strong></p>
+<ol>
+<li><strong><code>Response</code></strong> <em>(<a href="#response">Response</a>)</em> — The core response object representing the outcome of the request execution.</li>
+<li><strong><code>...any</code></strong> — Additional payload arguments returned directly from the response API handler.</li>
+</ol>
+<hr />
+<h3 id="callasync"><code>:CallAsync()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">CallAsync</span><span class="p">(</span><span class="nv">pba</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nc">Player</span><span class="p">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">true</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">Promise</span>
+</code></pre></div>
+Wraps <a href="#call"><code>:Call()</code></a> inside a <a href="#promise"><code>Promise</code></a> object, executing the request asynchronously without yielding the calling thread.</p>
+<p><strong>Parameters:</strong> Inherited from <a href="#call"><code>:Call()</code></a>.</p>
+<p><strong>Returns:</strong> <a href="#promise"><code>Promise</code></a> — A promise that resolves with the response payload or rejects on failure.</p>
+<hr />
+<h3 id="callexcept"><code>:CallExcept()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">CallExcept</span><span class="p">(</span><span class="nv">plrs</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nc">Player</span><span class="p">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Player</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">Response</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span>
+</code></pre></div>
+Executes a network call targeting all connected players except those explicitly excluded in the parameters.</p>
+<p>Internally wraps <a href="#call"><code>:Call()</code></a>, converting the exclusion list into a target query for all remaining connected clients.</p>
+<div class="admonition warning">
+<p class="admonition-title">Unsupported Target Modes for Response Routes</p>
+<p>Like broadcasting, <code>CallExcept</code> is <strong>not supported</strong> on <a href="#routetype"><code>RouteTypes</code></a> that expect a response, and will raise an error if invoked on one.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>plrs</code> <em>({Player} | Player)</em>: A single player or array of players to exclude from the network transmission.</li>
+<li><code>...</code> <em>(any)</em>: Payload arguments passed to the route's handlers.</li>
+</ul>
+<p><strong>Returns:</strong></p>
+<ol>
+<li><strong><code>Response</code></strong> <em>(<a href="#response">Response</a>)</em> — Response object carrying informations.</li>
+<li><strong><code>...any</code></strong> — The response payload returned from the endpoint execution.</li>
+</ol>
+<hr />
+<h3 id="callexceptasync"><code>:CallExceptAsync()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">CallExceptAsync</span><span class="p">(</span><span class="nv">plrs</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nc">Player</span><span class="p">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Player</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">Promise</span>
+</code></pre></div>
+Wraps <a href="#callexcept"><code>:CallExcept()</code></a> inside a <a href="#promise"><code>Promise</code></a> object, executing the excluded broadcast request asynchronously without yielding the calling thread.</p>
+<p><strong>Parameters:</strong> Inherited from <a href="#callexcept"><code>:CallExcept()</code></a>.</p>
+<p><strong>Returns:</strong> <a href="#promise"><code>Promise</code></a> — A promise that resolves with the response payload or rejects on failure.</p>
+<hr />
+<h3 id="throttlecall"><code>:ThrottleCall()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">ThrottleCall</span><span class="p">(</span><span class="nv">subject</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">time</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">pba</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nc">Player</span><span class="p">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">boolean</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Transmits network payloads at a controlled rate, ensuring only the most up-to-date data for a given <code>subject</code> key is sent once per specified time window.</p>
+<p>Internally wraps <a href="#call"><code>:Call()</code></a>—for detailed target recipient specification and parameter rules, see it.</p>
+<p>Ideal for high-frequency updates (such as character orientation or mouse position tracking) to prevent network congestion and request spam. Unlike standard calls, this method <strong>does not yield</strong> and <strong>does not return a response</strong>, but it is fully supported across all route types.</p>
+<div class="admonition warning">
+<p class="admonition-title">Unsupported Target Modes for Response Routes</p>
+<p>Like broadcasting, <code>ThrottleCall</code> will error on <a href="#routetype"><code>RouteTypes</code></a> that expect a response when targeting multiple players or broadcasting.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>subject</code> <em>(string)</em>: A unique identifier key used to group and overwrite queued pending updates.</li>
+<li><code>time</code> <em>(number)</em>: The minimum duration window (in seconds) between network transmissions for the specified subject.</li>
+<li><code>pba</code> <em>({Player} | Player | boolean | any)</em>: Target recipient specification on the server, or payload argument on the client. See <a href="#call"><code>:Call()</code></a> for details.</li>
+<li><code>...</code> <em>(any)</em>: Payload arguments passed to the route's handlers.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="mockcall"><code>:MockCall()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">MockCall</span><span class="p">(</span><span class="nv">hd</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">Response</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span>
+</code></pre></div>
+Executes the route's local pipeline directly as if an incoming request had arrived from a remote peer. Yields until the execution chain finishes and returns the resulting response.</p>
+<p><strong>Handler Resolution Behavior:</strong></p>
+<ul>
+<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="/Serialization">PackIt</a> schema template (if a schema is defined for the route) along with any extra <code>...</code> arguments. Return values from the handler are then passed down into the pipeline.</li>
+<li><strong>Value</strong>: Passed directly into the local pipeline alongside any extra <code>...</code> arguments.</li>
+<li><strong><code>nil</code></strong>: Automatically generates and passes the <a href="/Serialization">PackIt</a> schema template (if defined) along with any extra <code>...</code> arguments to the pipeline.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="nc">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
+</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>hd</code> <em>(MockHandler | any, optional)</em>: A custom handler function or initial value payload to inject into the pipeline execution.</li>
+<li><code>...</code> <em>(any, optional)</em>: Additional arguments passed through to the handler or pipeline.</li>
+</ul>
+<p><strong>Returns:</strong></p>
+<ol>
+<li><strong><code>Response</code></strong> <em>(<a href="#response">Response</a>)</em> — Successfull Response object carrying informations.</li>
+<li><strong><code>...any</code></strong> — The outcome of the pipeline execution.</li>
+</ol>
+<hr />
+<h3 id="mockcallasync"><code>:MockCallAsync()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">MockCallAsync</span><span class="p">(</span><span class="nv">hd</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Promise</span>
+</code></pre></div>
+Wraps <a href="#mockcall"><code>:MockCall()</code></a> inside a <a href="#promise"><code>Promise</code></a> object, executing the local pipeline asynchronously without yielding the calling thread.</p>
+<p><strong>Parameters:</strong> Inherited from <a href="#mockcall"><code>:MockCall()</code></a>.</p>
+<p><strong>Returns:</strong> <a href="#promise"><code>Promise</code></a> — A promise that resolves with the response payload or rejects on failure.</p>
+<hr />
+<h3 id="mockresponse"><code>:MockResponse()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">MockResponse</span><span class="p">(</span><span class="nv">hd</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines a mocked fallback response or handler function for the route when operating in mocking mode (<a href="#mocking"><code>.mocking()</code></a>). </p>
+<p>While mocking mode is active, any call to <a href="#call"><code>:Call()</code></a> and derivates, invokes this mock definition and immediately returns the response.</p>
+<p><strong>Handler Resolution Behavior:</strong></p>
+<ul>
+<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="/Serialization">PackIt</a> response schema template (if defined) along with any additional <code>...</code> arguments. The returned values are returned to <code>:Call()</code>.</li>
+<li><strong>Value | <code>nil</code></strong>: Appended as arguments after the <a href="/Serialization">PackIt</a> response schema template (if defined) and returned as the response payload. If no schema template is defined, the value itself is returned directly.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="nc">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
+</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>hd</code> <em>(MockHandler | any, optional)</em>: A function or fixed value payload to return when the route is invoked in mocking mode.</li>
+<li><code>...</code> <em>(any, optional)</em>: Additional arguments passed through to the handler or appended to the template payload.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="serverschema"><code>:ServerSchema()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">SchemaOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines the binary serialization schema that the server expects to receive—either as a returned response from an asynchronous client call or as payload data sent directly by the client.</p>
+<p>The <code>tag</code> parameter specifies the registered <a href="/Serialization">PackIt</a> schema name, which must be registered identically across both client and server environments.</p>
+<div class="admonition info">
+<p class="admonition-title">Payload Position &amp; Serialization</p>
+<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="/Serialization">PackIt</a>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Inbound Client Validation</p>
+<p>Define robust and strict schema structures by choosing specialized data-types and proper assert checks as sanitizers to automatically flag malicious or malformed payloads, view more at <a href="/Serialization">PackIt Integration</a></p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="/Serialization">PackIt</a> schema.</li>
+<li><code>options</code> <em>(<a href="#schemaoptions">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="clientschema"><code>:ClientSchema()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">ClientSchema</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">SchemaOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines the binary serialization schema that the client expects to receive—either as a returned response from a server call or as payload data sent directly from the server.</p>
+<p>The <code>tag</code> parameter specifies the registered <a href="/Serialization">PackIt</a> schema name, which must be registered identically across both client and server environments. </p>
+<div class="admonition info">
+<p class="admonition-title">Payload Position &amp; Serialization</p>
+<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="/Serialization">PackIt</a>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Server-to-Client Trust</p>
+<p>Sanitization checks are skipped by default for incoming packets originating from the server to the client, <code>SkipSanitize = true</code>, to improve deserialization performance.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="/Serialization">PackIt</a> schema.</li>
+<li><code>options</code> <em>(<a href="https://asec-team.github.io/PackIt/API/#serialization">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="threshold_1"><code>:Threshold()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Threshold</span><span class="p">(</span><span class="nv">size</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">depth</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines custom limits tailored to the expected payload footprint of an individual route.</p>
+<p>Overrides the global payload bandwidth and structural nesting limits for this specific route endpoint.
+By default, routes inherit limits set globally via <a href="#threshold"><code>.threshold()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>size</code> <em>(number)</em>: The maximum allowed size threshold for incoming payload data in bytes (defaults to <code>8192</code>).</li>
+<li><code>depth</code> <em>(number, optional)</em>: The maximum nesting depth permitted for serialized arguments (defaults to <code>32</code>).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="debounce"><code>:Debounce()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Debounce</span><span class="p">(</span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Drops incoming requests if another request on the route is currently processing.</p>
+<p>By default (when <code>route</code> is omitted or set to <code>false</code>), the debounce check is evaluated <strong>per player</strong>, ensuring that an individual player cannot dispatch concurrent requests while their previous request is still being handled. If <code>route</code> is explicitly set to <code>true</code>, the debounce rule applies <strong>globally across all clients</strong>, dropping incoming calls from any player if the route is actively processing a request.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>route</code> <em>(boolean, optional)</em>: If <code>true</code>, applies the debounce lock globally across all clients. If <code>false</code> or omitted, applies the debounce lock per individual player.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="batchable"><code>:Batchable()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Batchable</span><span class="p">():</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Enables packet batching for the route, allowing multiple remote calls dispatched during the same engine frame to be aggregated into a single network payload per player. Batching functions bi-directionally (client-to-server and server-to-client).</p>
+<div class="admonition info">
+<p class="admonition-title">Aggregation Mode Prerequisite</p>
+<p>Batching is only functional when <code>FortRoute</code> is operating in aggregate mode via <a href="#aggregate"><code>.aggregate()</code></a>, as it relies on combining multiple queued routes into unified network frames.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Unsupported Route Types</p>
+<p>Batching is <strong>not supported</strong> on synchronous <code>"Response"</code> <a href="#routetype">RouteType</a>. However, asynchronous response patterns using <code>"AsyncResponse"</code> are fully supported.</p>
+</div>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="ratelimit_1"><code>:RateLimit()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">RateLimit</span><span class="p">(</span><span class="nv">rate</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">window</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines rate limiting rules to set custom request frequency constraints for this specific route endpoint.</p>
+<p>While <a href="#ratelimit"><code>.ratelimit()</code></a> applies rate limiting globally across all system remotes (excluding isolated routes marked with <a href="#isolate"><code>:Isolate()</code></a>), <code>:RateLimit()</code> defines dedicated throughput rules specifically tailored to this individual route.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>rate</code> <em>(number)</em>: The maximum number of allowed requests within the target time frame.</li>
+<li><code>window</code> <em>(number, optional)</em>: The duration of the time window in seconds (defaults to <code>60</code> if omitted).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="cooldown"><code>:Cooldown()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Cooldown</span><span class="p">(</span><span class="nv">time</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">spam</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Enforces a compulsory rest period between consecutive requests on the route.</p>
+<p>When <code>spam</code> is set to <code>true</code>, calling the route before the existing cooldown period expires resets the timer back to <code>time</code>, effectively punishing rapid request spamming by delaying the next valid call window.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>time</code> <em>(number)</em>: The duration of the cooldown window in seconds.</li>
+<li><code>spam</code> <em>(boolean, optional)</em>: If <code>true</code>, resets the cooldown duration timer on every subsequent request attempt before completion..</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="timeout_1"><code>:Timeout()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Timeout</span><span class="p">(</span><span class="nv">time</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Defines a custom maximum duration to wait for requests on this route to resolve before aborting execution.</p>
+<p>Overrides the global execution timeout for this specific route endpoint. 
+By default, routes inherit the global timeout duration set via <a href="#timeout"><code>.timeout()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>time</code> <em>(number)</em>: The timeout duration in seconds.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="count"><code>:Count()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Count</span><span class="p">(</span><span class="nv">max</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Limits the total number of calls an individual user can make to this route. Once a player reaches the specified <code>max</code> invocation limit, access to the endpoint is restricted indefinitely for that user. (e.g., 1 time client loaded signal form the client)</p>
+<div class="admonition info">
+<p class="admonition-title">Valid Calls Count</p>
+<p>Only calls that pass all tampering checks, excluding <a href="/Serialization">PackIt</a> payload validation, are accountable.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>max</code> <em>(number)</em>: The maximum number of calls permitted per player.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="isolate"><code>:Isolate()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">Isolate</span><span class="p">(</span><span class="nv">opt</span><span class="p">:</span><span class="w"> </span><span class="nc">IsolationOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Bypasses global system-level checks for this route based on the provided configuration options, does not contribute to them.</p>
+<p>When invoked without arguments, it isolates the route from all global enforcement mechanisms by default.
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">IsolationOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">CircuitBreaker</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">RateLimit</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>opt</code> <em>(IsolationOptions, optional)</em>: Configuration flags determining which global system checks to bypass for this route.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="circuitbreaker_1"><code>:CircuitBreaker()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">CircuitBreaker</span><span class="p">(</span><span class="nv">opt</span><span class="p">:</span><span class="w"> </span><span class="nc">BreakerOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Configures endpoint-specific fault tolerance and circuit-breaking thresholds for the route. </p>
+<p>Overrides the global breaker limits configured via <a href="#circuitbreaker"><code>.circuitBreaker()</code></a>. Ensures circuit protection remains active even if the route is marked with <a href="#isolate"><code>:Isolate()</code></a>.</p>
+<p>When failure, timeouts, invalid payload thresholds or custom conditions are exceeded, the circuit trips into an open state—automatically blocking subsequent requests from reaching the execution handler during the recovery window. Custom trip conditions can be appliead throught <a href="#fail"><code>Fail()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>opt</code> <em>(<a href="#circuitbreakeroptions">CircuitBreakerOptions</a>, optional)</em>: Configuration options for fine-tuning circuit breaker error sensitivity, threshold triggers, and cooldown timeouts.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h2 id="request">Request</h2>
+<p>Unlike express, FortRoute only uses a Request object to handle both request and response, this suits Roblox framework best.</p>
+<p>Requests that end up invalid or tampering with the systems are automatically dropped or marked as failed, with status.</p>
+<h3 id="player"><code>.Player</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">.</span><span class="nv">Player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span>
+</code></pre></div>
+The <code>Player</code> instance associated as the subject of the network request.</p>
+<hr />
+<h3 id="status"><code>.Status</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">.</span><span class="nv">Status</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span>
+</code></pre></div>
+A 16-bit unsigned integer (<code>uint16</code>) status code representing the outcome state of the request. 
+Can be updated using <a href="#setstate"><code>:SetState()</code></a>. This value is only replicated to the opposing peer if status replication is enabled via <a href="#replicatestatus"><code>.replicateStatus()</code></a>.</p>
+<hr />
+<h3 id="setstatus"><code>:SetStatus()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">SetStatus</span><span class="p">(</span><span class="nv">status</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Sets the status code for the request. The assigned value is coerced into a 16-bit unsigned integer (<code>uint16</code>) representing the execution state of the response.
+This value is only replicated to the opposing peer if status replication is enabled via <a href="#replicatestatus"><code>.replicateStatus()</code></a>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>status</code> <em>(any, optional)</em>: The status value to assign to the response.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="reply"><code>:Reply()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Reply</span><span class="p">(...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Terminates request handling and transmits the provided payload arguments back as the response to the caller.</p>
+<p>If a <a href="/Serialization">PackIt</a> schema is attached to the route, the first table parameter passed is automatically serialized and compressed according to that schema and its options, before transmission across the network.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>...</code> <em>(any)</em>: The values or payload arguments to return with the response.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="flag"><code>:Flag()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Flag</span><span class="p">(</span><span class="nv">reason</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Triggers <a href="#onplayerflagged"><code>.OnPlayerFlagged</code></a> event to log player activity, system tampering, or security policy violations.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>reason</code> <em>(string)</em>: A descriptive message explaining why the player was flagged.</li>
+<li><code>level</code> <em>(number)</em>: The severity level associated with the flag.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="drop"><code>:Drop()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Drop</span><span class="p">(</span><span class="nv">reason</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Terminates the request immediately without returning any payload parameters to the client. If a <code>reason</code> argument is supplied, it internally delegates to <a href="#flag"><code>:Flag()</code></a> using the provided reason and severity level.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>reason</code> <em>(string, optional)</em>: An optional flagging reason. Supplying this automatically invokes <a href="#flag"><code>:Flag()</code></a>.</li>
+<li><code>level</code> <em>(number, optional)</em>: The severity level passed to <a href="#flag"><code>:Flag()</code></a> if a reason is specified. (defaults to <code>1 : CLEAN</code>)</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="fail"><code>:Fail()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Fail</span><span class="p">(</span><span class="nv">reason</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Terminates the request similarly to <a href="#drop"><code>:Drop()</code></a>, but explicitly marks the invocation as a failure for circuit breaker accounting, if in use. </p>
+<p>If an active circuit breaker is configured on the route or globally, calling <a href="#fail"><code>:Fail()</code></a> increments the failure threshold and triggers the <a href="#oncircuitfailure"><code>.OnCircuitFailure</code></a> event (Server-side only).</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>reason</code> <em>(string, optional)</em>: An optional flagging reason. Supplying this automatically invokes <a href="#flag"><code>:Flag()</code></a>.</li>
+<li><code>level</code> <em>(number, optional)</em>: The severity level passed to <a href="#flag"><code>:Flag()</code></a> if a reason is specified. (defaults to <code>1 : CLEAN</code>)</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="next"><code>:Next()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Next</span><span class="p">():</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
+</code></pre></div>
+Advances execution to the next handler in the request pipeline. Sequential calls pass the <a href="#request"><code>Request</code></a> context through global system <a href="#use">middlewares</a>, route-specific <a href="#use_1">middlewares</a>, and finally to the registered <a href="#connect_1">endpoints</a>.</p>
+<p><strong>Returns:</strong> <code>...any</code> <em>(any)</em>: arguments returning from the handler execution.</p>
+<hr />
+<h2 id="response">Response</h2>
+<p>The object that provides information about executed Requests.</p>
+<h3 id="success"><code>.Success</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Response</span><span class="p">.</span><span class="nv">Success</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span>
+</code></pre></div>
+Indicates whether the request completed successfully. Evaluates to <code>true</code> if the status code falls within the standard HTTP success range (<code>200</code>–<code>299</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Successful By Default</p>
+<p>When <a href="#replicatestatus">status replication</a> is disabled, requests on the calling peer will always result successful.</p>
+</div>
+<hr />
+<h3 id="status_1"><code>.Status</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Response</span><span class="p">.</span><span class="nv">Status</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span>
+</code></pre></div>
+The response status code. Represented as either a standard HTTP status code or a custom 16-bit unsigned integer <code>uint16</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Successful By Default</p>
+<p>When <a href="#replicatestatus">status replication</a> is disabled, requests on the calling peer will always have status <code>200</code>.</p>
+</div>
+<hr />
+<h3 id="took"><code>.Took</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Response</span><span class="p">.</span><span class="nv">Took</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span>
+</code></pre></div>
+The total round-trip elapsed time in seconds between dispatching the request and receiving the response, measured using high-precision clock time.</p>
+<hr />
+<h2 id="promise">Promise</h2>
+<p>Represents an asynchronous request promise returned when invoking network routes. Provides chainable continuation handlers and blocking resolution mechanisms compliant with standard Luau Promise interfaces.</p>
+<p>Implemented using <a href="https://github.com/evaera/roblox-lua-promise">RobloxLuaPromise</a> method <code>.promisify()</code>.</p>
+<hr />
+<h4 id="andthen"><code>.andThen()</code></h4>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Promise</span><span class="p">:</span><span class="nc">andThen</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">successHandler</span><span class="p">:</span><span class="w"> </span><span class="nc">RequestHandler</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="nv">failureHandler</span><span class="p">:</span><span class="w"> </span><span class="p">((</span><span class="nc">err</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="err">?</span>
+<span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Chains a callback to execute upon successful resolution of the request. The <code>successHandler</code> conforms to the <a href="#requesthandler"><code>RequestHandler</code></a> signature, accepting the resulting <a href="#response"><code>Response</code></a> followed by any additional payload arguments.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>successHandler</code> <em>(<a href="#requesthandler">RequestHandler</a>)</em>: Callback function executed when the promise resolves successfully.</li>
+<li><code>failureHandler</code> <em>(function, optional)</em>: Optional callback executed if the promise is rejected.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h4 id="catch"><code>.catch()</code></h4>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Promise</span><span class="p">:</span><span class="nc">catch</span><span class="p">(</span><span class="nv">failureHandler</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">err</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">PromiseResponse</span>
+</code></pre></div>
+Chains a failure handler to catch errors or rejections during request processing.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>failureHandler</code> <em>(function)</em>: Callback function executed with the rejection error details.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h4 id="finally"><code>.finally()</code></h4>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Promise</span><span class="p">:</span><span class="nc">finally</span><span class="p">(</span><span class="nv">finallyHandler</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">status</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">PromiseResponse</span>
+</code></pre></div>
+Registers a callback to be invoked when the promise settles, regardless of whether it resolved or rejected.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>finallyHandler</code> <em>(function)</em>: Callback executed upon settlement, receiving the final promise status string (e.g., <code>"Resolved"</code>, <code>"Rejected"</code>, or <code>"Cancelled"</code>).</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h4 id="await"><code>.await()</code></h4>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Promise</span><span class="p">:</span><span class="nc">await</span><span class="p">():</span><span class="w"> </span><span class="p">(</span><span class="nc">boolean</span><span class="p">,</span><span class="w"> </span><span class="nc">Response</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span>
+</code></pre></div>
+Yields the executing thread until the promise resolves or rejects. </p>
+<p><strong>Returns:</strong></p>
+<ol>
+<li><code>boolean</code>: <code>true</code> if the request resolved successfully, or <code>false</code> if it failed.</li>
+<li><code>Response</code>: The <a href="#response"><code>Response</code></a> object returned by the route.</li>
+<li><code>...any</code>: Any extra payload parameters returned alongside the response.</li>
+</ol>
+<hr />
+<h4 id="cancel"><code>.cancel()</code></h4>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PromiseResponse</span><span class="p">:</span><span class="nc">cancel</span><span class="p">():</span><span class="w"> </span><span class="p">()</span>
+</code></pre></div>
+Cancels the underlying promise and aborts pending async handlers.</p>
+<p><strong>Returns:</strong> <code>nil</code></p>
+<hr />
+<h2 id="signals-event-handling">Signals &amp; Event Handling</h2>
+<p><code>FortRoute</code> exposes several signals to allow monitoring of network health, security flagging, and circuit breaker status changes across your application.
+The following are accessible from <a href="#core-module"><code>Core Module</code></a> and <a href="#route"><code>Route</code></a>, to handle system or route specific signals.</p>
+<p>Implemented using <a href="https://github.com/stravant/goodsignal">GoodSignal</a>. </p>
+<hr />
+<h3 id="onplayerflagged"><code>.OnPlayerFlagged</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nv">OnPlayerFlagged</span><span class="p">:</span><span class="w"> </span><span class="nc">GoodSignal</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">FlagData</span><span class="p">)</span>
+</code></pre></div>
+Fires whenever a player triggers custom flags, security or tampering validation checks during a network request.
+This signal can be fired by calling <a href="#flag"><code>:Flag()</code></a>, <a href="#drop"><code>:Drop()</code></a> or <a href="#fail"><code>:Fail()</code></a> on a <a href="#request"><code>Request</code></a> object.</p>
+<div class="admonition info">
+<p class="admonition-title">Tampering &amp; Payload Validation</p>
+<p>Whenever the level is <code>3 : CRITICAL</code>, you can consider it a tampering attemp, which includes asserts and errors from <a href="/Serialization">PackIt schema sanitizers</a>, used for payload type-value validation.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">FlagData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">LevelName</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CLEAN&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;MODERATE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;CRITICAL&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;CUSTOM&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Reason</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Route</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Fields:</strong></p>
+<ul>
+<li><code>LevelName</code> <em>(1: <code>"CLEAN"</code> | 2: <code>"MODERATE"</code> | 3: <code>"CRITICAL"</code> | other: <code>"CUSTOM"</code>)</em>: Human-readable severity label associated with the flag level.</li>
+<li><code>Player</code> <em>(Player)</em>: The player instance that triggered the flag.</li>
+<li><code>Reason</code> <em>(string)</em>: Detailed explanation or context of the flag / security violation.</li>
+<li><code>Route</code> <em>(string)</em>: The target route path where the violation occurred.</li>
+<li><code>Level</code> <em>(number)</em>: Numerical severity rank corresponding to the flagged violation.</li>
+</ul>
+<hr />
+<h3 id="oncircuitfailure"><code>.OnCircuitFailure</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nv">OnCircuitFailure</span><span class="p">:</span><span class="w"> </span><span class="nc">GoodSignal</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">FailureData</span><span class="p">)</span>
+</code></pre></div>
+Fires when a request fails under conditions tracked by the circuit breaker system.
+This signal can also be fired on server by using <a href="#fail"><code>:Fail()</code></a> on a <a href="#request"><code>Request</code></a> object under surveillance of a circuit breaker.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">FailureData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">Player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Route</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Fields:</strong></p>
+<ul>
+<li><code>Player</code> <em>(Player)</em>: The player instance associated with the failed request.</li>
+<li><code>Route</code> <em>(string)</em>: The route path where the circuit failure occurred.</li>
+</ul>
+<hr />
+<h3 id="oncircuitchanged"><code>.OnCircuitChanged</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nv">OnCircuitChanged</span><span class="p">:</span><span class="w"> </span><span class="nc">GoodSignal</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">CircuitChangedData</span><span class="p">)</span>
+</code></pre></div>
+Fires when a route or user-specific circuit breaker transitions between states (e.g., <code>CLOSED</code>, <code>OPEN</code>, or <code>HALF_OPEN</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">CircuitChangedData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">OldState</span><span class="p">:</span><span class="w"> </span><span class="nc">CircuitState</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">NewState</span><span class="p">:</span><span class="w"> </span><span class="nc">CircuitState</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Route</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Fields:</strong></p>
+<ul>
+<li><code>OldState</code> <em>(<a href="#circuitstate">CircuitState</a>)</em>: The previous state of the circuit breaker.</li>
+<li><code>NewState</code> <em>(<a href="#circuitstate">CircuitState</a>)</em>: The newly transitioned state of the circuit breaker.</li>
+<li><code>Player</code> <em>(Player, optional)</em>: The player associated with the circuit state change. If <code>nil</code>, the circuit state change applies globally to the entire route.</li>
+<li><code>Route</code> <em>(string)</em>: The name of the route undergoing the state transition.</li>
+</ul>
+<hr />
+<h2 id="type-definitions">Type Definitions</h2>
+<h3 id="routetype"><code>RouteType</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">RouteType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;Event&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;Response&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;AsyncResponse&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;Unreliable&quot;</span>
+</code></pre></div>
+Defines the network communication model used by a route.</p>
+<ul>
+<li><code>"Event"</code>: Fire-and-forget unidirectional communication (mirrors <code>RemoteEvent</code> behavior).</li>
+<li><code>"Response"</code>: request-response bidirectional communication (mirrors <code>RemoteFunction</code> behavior).</li>
+<li><code>"AsyncResponse"</code>: request-response bidirectional communication driven by <code>RemoteEvent</code>, operates asynchronously at the network layer, but yields the invoking Luau thread until a response is returned or times out. Ideal for <code>server-client-server</code> round-trips.</li>
+<li><code>"Unreliable"</code>: Fire-and-forget unidirectional communication that does not guarantee packet delivery or order (mirrors <code>UnreliableRemoteEvent</code> behavior).</li>
+</ul>
+<hr />
+<h3 id="requesthandler"><code>RequestHandler</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">RequestHandler</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="nc">req</span><span class="p">:</span><span class="w"> </span><span class="nc">Request</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
+</code></pre></div>
+A callback function invoked when a request or event passes through middleware or reaches a handler.
+To proceed in the middlewares and endpoints chain, <a href="#next"><code>:Next()</code></a> must be called on the <a href="#request"><code>Request</code></a> object provided.
+Not calling <a href="#send"><code>:Send()</code></a>, <a href="#drop"><code>:Drop()</code></a> or <a href="#fail"><code>:Fail()</code></a> during the chain, will result in a request timeout on <a href="#routetype"><code>RouteTypes</code></a> that expect a response.</p>
+<div class="admonition info">
+<p class="admonition-title">Arity &amp; Parameter Tampering Protection</p>
+<p>At Server-Size, FortRoute enforces strict runtime arity and parameter validation on incoming requests matching the <a href="#requesthandler">RequestHandler</a> signature.</p>
+<ul>
+<li><strong>Variadic Functions:</strong> Request handlers using variadic arguments (<code>...</code>) are dynamically allowed to accept flexible parameter counts beyond fixed signatures.</li>
+<li><strong>Optional Arguments:</strong> If your handler expects parameters that can be missing (not <code>nil</code>), set <code>OptionalArgs</code> in <a href="#requestoptions">RequestOptions</a> to prevent strict arity checks from flagging missing optional arguments as tampered payload.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Return Values</p>
+<p>Return values are not sent back to the calling peer like the usual Roblox framework, instead they are sent to the previous <a href="#next"><code>:Next()</code></a> invocation.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>req</code> <em>(<a href="#request">Request</a>)</em>: The client player initiating the request.</li>
+<li><code>...any</code> <em>(any)</em>: Arguments passed alongside the request.</li>
+</ul>
+<p><strong>Returns:</strong> <code>...any</code> <em>(any)</em>: Values to return at the previous <a href="#next"><code>:Next()</code></a> invocation.</p>
+<hr />
+<h3 id="requestoptions"><code>RequestOptions</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">OptionalArgs</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+Configuration options to customize <a href="#requesthandler">RequestHandler</a> execution flow.</p>
+<ul>
+<li><code>OptionalArgs</code> <em>(boolean, optional)</em>: Informs the argument tampering validation check that some defined parameters are allowed to be missing, not <code>nil</code>.</li>
+</ul>
+<hr />
+<h3 id="circuitbreakeroptions"><code>CircuitBreakerOptions</code></h3>
+<p>A dictionary structure passed to <a href="#circuitbreaker"><code>.circuitBreaker()</code></a> to control failure tracking, tripping thresholds, and reset behavior.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">CircuitBreakerOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">AdaptiveResetTime</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">SuccessThreshold</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">MaxRouteFailures</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">MaxUserFailures</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">MaxResetTimeout</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ResetTimeout</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">MaxFailures</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">RateWindow</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">TripRate</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Fields:</strong></p>
+<ul>
+<li><code>AdaptiveResetTime</code> <em>(boolean, optional)</em>: Whether to exponentially scale the reset timeout upon repeated circuit trips. Defaults to <code>true</code>.</li>
+<li><code>SuccessThreshold</code> <em>(number, optional)</em>: The number of consecutive successful requests required while in the <code>HALF_OPEN</code> state to fully restore (<code>CLOSE</code>) the route. Defaults to <code>2</code>.</li>
+<li><code>MaxRouteFailures</code> <em>(number, optional)</em>: The maximum aggregate failures allowed across a route before tripping. Defaults dynamically form min <code>5</code> to <code>ServerCapacity * 0.6</code>.</li>
+<li><code>MaxUserFailures</code> <em>(number, optional)</em>: The maximum consecutive failures a single user can trigger before being individually throttled. Defaults to <code>3</code>.</li>
+<li><code>MaxResetTimeout</code> <em>(number, optional)</em>: The maximum cap (in seconds) for the reset cooldown when <code>AdaptiveResetTime</code> is active. Defaults to <code>60</code>.</li>
+<li><code>ResetTimeout</code> <em>(number, optional)</em>: The base cooldown duration (in seconds) before attempting a <code>HALF_OPEN</code> trial request. Defaults to <code>5</code>.</li>
+<li><code>MaxFailures</code> <em>(number, optional)</em>: Alias/override for global failure thresholds.</li>
+<li><code>RateWindow</code> <em>(number, optional)</em>: The rolling window size (in seconds) used to track global failure rates. Defaults to <code>10</code>.</li>
+<li><code>TripRate</code> <em>(number, optional)</em>: The ratio of failed-to-total requests (from <code>0.0</code> to <code>1.0</code>) required within <code>RateWindow</code> to trip the circuit globally. Defaults to <code>0.5</code> (50% failure rate).</li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.sections", "navigation.instant.preview", "search.highlight", "search.suggest", "content.code.annotate", "toc.integrate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
