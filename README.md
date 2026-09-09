@@ -1,5 +1,5 @@
 # FortRoute
-Secure &amp; & Advanced Roblox Networking Methods - Intelligent Networking Pipelines.
+Secure &amp; Advanced Roblox Networking Methods - Intelligent Networking Pipelines.
 
 ---
 
