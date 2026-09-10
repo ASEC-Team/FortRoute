@@ -618,7 +618,7 @@
 <p>Check out PackIt and more products at <strong><a href="https://asec-team.github.io/">ASEC Team</a></strong></p>
 <hr />
 <h2 id="communication-protocols-route-types">Communication Protocols &amp; Route Types</h2>
-<p>FortRoute abstracts standard Roblox <code>RemoteEvent</code>, <code>RemoteFunction</code>, and <code>UnreliableRemoteEvent</code> objects into strictly typed <a href="/API/#route">Routes</a>, using <a href="/API/#aggregate">multiple or one-per-kind</a> instance. By declaring the intent of the route, the framework automatically enforces protocol rules to be used in the <a href="/API/#routetype">comunication models</a>. Also providing usefull transmission features to improve network performances, such <a href="/API/#throttlecall">ThrottleCall</a> and <a href="/API/#batchable">Batching</a>.</p>
+<p>FortRoute abstracts standard Roblox <code>RemoteEvent</code>, <code>RemoteFunction</code>, and <code>UnreliableRemoteEvent</code> objects into strictly typed <a href="API/#route">Routes</a>, using <a href="API/#aggregate">multiple or one-per-kind</a> instance. By declaring the intent of the route, the framework automatically enforces protocol rules to be used in the <a href="API/#routetype">comunication models</a>. Also providing usefull transmission features to improve network performances, such <a href="API/#throttlecall">ThrottleCall</a> and <a href="API/#batchable">Batching</a>.</p>
 <hr />
 <h2 id="architectural-highlights">Architectural Highlights</h2>
 <p>Roblox network remotes are inherently exposed to exploiter tampering, unexpected packet spam, malformed payloads, and unhandled runtime exceptions. FortRoute acts as an authoritative shield, isolating your server-side business logic from malicious or erratic client behavior.</p>
@@ -626,7 +626,7 @@
 <li><strong>Integrable Binary Serialization</strong>: Optionally serialize data into binary buffers using PackIt schemas, without giving up on standard Roblox remotes frameworks.</li>
 <li><strong>Express-Inspired Ergonomics</strong>: Construct modular global and route-level middlewares, control execution flow via explicit request chains, and define endpoints using a clean, declarative, and chainable syntax. While keeping an eye for Roblox usual framework.</li>
 <li><strong>Organized Remotes Instances</strong>: Dont worry about having to organize all your remotes, instances are automatically created in organized folders inside Routes, in ReplicatedStorage.</li>
-<li><strong>Aggressive Anti-Tampering &amp; Security</strong>: Automatically enforce runtime arity validation, structural payload validation, size/depth limits, and invocation count caps. Malicious requests trigger structured security events for streamlined moderation, view more at <a href="/Security">Security</a>.</li>
+<li><strong>Aggressive Anti-Tampering &amp; Security</strong>: Automatically enforce runtime arity validation, structural payload validation, size/depth limits, and invocation count caps. Malicious requests trigger structured security events for streamlined moderation, view more at <a href="Security/">Security</a>.</li>
 <li><strong>Fault-Tolerant Circuit Breakers</strong>: Mitigate cascading system failures, network outages, and error flooding with adaptive circuit-breaker states.</li>
 <li><strong>Advanced Traffic Control</strong>: Dictate network flow using fine-grained global and per-route rate limiters, compulsory cooldown periods featuring anti-spam reset penalties, and strict concurrent debounce locks.</li>
 <li><strong>Network Aggregation &amp; Efficiency</strong>: Multiplex concurrent route invocations into unified network frames via packet batching, dramatically reducing engine overhead per step.</li>
@@ -643,14 +643,25 @@
 <span class="w">    </span><span class="p">.</span><span class="nv">circuitBreaker</span><span class="p">({</span><span class="w"> </span><span class="nv">ResetTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Trip circuits for 5 seconds on failure spikes</span>
 <span class="w">    </span><span class="p">.</span><span class="nv">autoConnect</span><span class="p">()</span><span class="w">                   </span><span class="c1">-- Automatically authorize connecting clients</span>
 
-<span class="c1">-- 2. Declare &amp; Configure Routes</span>
+<span class="c1">-- 2. Connect flags and moderation systems</span>
+<span class="nv">FortRoute</span><span class="p">.</span><span class="nv">OnPlayerFlagged</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">info</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s2">&quot;Player&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">info</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;flagged&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">LevelName</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;due to&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Reason</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+
+<span class="c1">-- 3. Define system middlewares and wildcards</span>
+<span class="nv">FortRoute</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="s2">&quot;Market/*&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<span class="w">    </span><span class="c1">-- Middleware: Log Market requests</span>
+<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s2">&quot;Market request from&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;with arguments:&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<span class="kr">end</span><span class="p">)</span>
+
+<span class="c1">-- 4. Declare &amp; Configure Routes</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">PurchaseRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Market/Purchase&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;AsyncResponse&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">RateLimit</span><span class="p">(</span><span class="mf">5</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="p">)</span><span class="w">                </span><span class="c1">-- Route specific: Max 5 purchases per 10 seconds per client</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">Cooldown</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">             </span><span class="c1">-- 1.5s mandatory rest; &#39;true&#39; enables the spam reset penalty</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">Limit</span><span class="p">(</span><span class="mf">50</span><span class="p">)</span><span class="w">                       </span><span class="c1">-- Niche: Hard cap at 50 purchases per player session</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Count</span><span class="p">(</span><span class="mf">50</span><span class="p">)</span><span class="w">                       </span><span class="c1">-- Hard cap at 50 purchases per player session</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="s2">&quot;PurchaseOrder&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Bind PackIt schema for binary serialization</span>
 
-<span class="c1">-- 3. Attach Middleware &amp; Handlers</span>
+<span class="c1">-- 5. Attach Middleware &amp; Handlers</span>
 <span class="nv">PurchaseRoute</span><span class="p">:</span><span class="nc">Use</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">-- Middleware: Decorate request or validate custom state</span>
 <span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">:</span><span class="nc">GetAttribute</span><span class="p">(</span><span class="s2">&quot;IsTradingUnlocked&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
@@ -669,9 +680,9 @@
 <h2 id="explore-the-documentation">Explore the Documentation</h2>
 <p>Dive into our comprehensive documentation suite and integration guides to master FortRoute:</p>
 <ul>
-<li><strong><a href="/API">API Reference</a></strong> — Complete module, route API, and signal specifications.</li>
-<li><strong><a href="/Serialization">Serialization &amp; Sanitization</a></strong> — Leveraging PackIt for binary schemas and rigorous data validation.</li>
-<li><strong><a href="/Usages">Code Samples &amp; Use Cases</a></strong> — Production-ready patterns for commerce systems, synchronization, and security monitoring.</li>
+<li><strong><a href="API/">API Reference</a></strong> — Complete module, route API, and signal specifications.</li>
+<li><strong><a href="Serialization/">Serialization &amp; Sanitization</a></strong> — Leveraging PackIt for binary schemas and rigorous data validation.</li>
+<li><strong><a href="Usages/">Code Samples &amp; Use Cases</a></strong> — Production-ready patterns for commerce systems, synchronization, and security monitoring.</li>
 </ul>
 
 

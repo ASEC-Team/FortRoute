@@ -1572,9 +1572,9 @@ Transmits network payloads at a controlled rate, ensuring only the most up-to-da
 Executes the route's local pipeline directly as if an incoming request had arrived from a remote peer. Yields until the execution chain finishes and returns the resulting response.</p>
 <p><strong>Handler Resolution Behavior:</strong></p>
 <ul>
-<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="/Serialization">PackIt</a> schema template (if a schema is defined for the route) along with any extra <code>...</code> arguments. Return values from the handler are then passed down into the pipeline.</li>
+<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="../Serialization/">PackIt</a> schema template (if a schema is defined for the route) along with any extra <code>...</code> arguments. Return values from the handler are then passed down into the pipeline.</li>
 <li><strong>Value</strong>: Passed directly into the local pipeline alongside any extra <code>...</code> arguments.</li>
-<li><strong><code>nil</code></strong>: Automatically generates and passes the <a href="/Serialization">PackIt</a> schema template (if defined) along with any extra <code>...</code> arguments to the pipeline.</li>
+<li><strong><code>nil</code></strong>: Automatically generates and passes the <a href="../Serialization/">PackIt</a> schema template (if defined) along with any extra <code>...</code> arguments to the pipeline.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="nc">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
 </code></pre></div>
@@ -1603,8 +1603,8 @@ Defines a mocked fallback response or handler function for the route when operat
 <p>While mocking mode is active, any call to <a href="#call"><code>:Call()</code></a> and derivates, invokes this mock definition and immediately returns the response.</p>
 <p><strong>Handler Resolution Behavior:</strong></p>
 <ul>
-<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="/Serialization">PackIt</a> response schema template (if defined) along with any additional <code>...</code> arguments. The returned values are returned to <code>:Call()</code>.</li>
-<li><strong>Value | <code>nil</code></strong>: Appended as arguments after the <a href="/Serialization">PackIt</a> response schema template (if defined) and returned as the response payload. If no schema template is defined, the value itself is returned directly.</li>
+<li><strong>Function (<code>MockHandler</code>)</strong>: Invoked by passing the <a href="../Serialization/">PackIt</a> response schema template (if defined) along with any additional <code>...</code> arguments. The returned values are returned to <code>:Call()</code>.</li>
+<li><strong>Value | <code>nil</code></strong>: Appended as arguments after the <a href="../Serialization/">PackIt</a> response schema template (if defined) and returned as the response payload. If no schema template is defined, the value itself is returned directly.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">MockHandler</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="nc">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nc">any</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="err">...</span><span class="nc">any</span>
 </code></pre></div>
@@ -1619,18 +1619,18 @@ Defines a mocked fallback response or handler function for the route when operat
 <p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">SchemaOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
 </code></pre></div>
 Defines the binary serialization schema that the server expects to receive—either as a returned response from an asynchronous client call or as payload data sent directly by the client.</p>
-<p>The <code>tag</code> parameter specifies the registered <a href="/Serialization">PackIt</a> schema name, which must be registered identically across both client and server environments.</p>
+<p>The <code>tag</code> parameter specifies the registered <a href="../Serialization/">PackIt</a> schema name, which must be registered identically across both client and server environments.</p>
 <div class="admonition info">
 <p class="admonition-title">Payload Position &amp; Serialization</p>
-<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="/Serialization">PackIt</a>.</p>
+<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="../Serialization/">PackIt</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Inbound Client Validation</p>
-<p>Define robust and strict schema structures by choosing specialized data-types and proper assert checks as sanitizers to automatically flag malicious or malformed payloads, view more at <a href="/Serialization">PackIt Integration</a></p>
+<p>Define robust and strict schema structures by choosing specialized data-types and proper assert checks as sanitizers to automatically flag malicious or malformed payloads, view more at <a href="../Serialization/">PackIt Integration</a></p>
 </div>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="/Serialization">PackIt</a> schema.</li>
+<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="../Serialization/">PackIt</a> schema.</li>
 <li><code>options</code> <em>(<a href="#schemaoptions">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
 </ul>
 <p><strong>Returns:</strong> <code>self</code></p>
@@ -1639,10 +1639,10 @@ Defines the binary serialization schema that the server expects to receive—eit
 <p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">ClientSchema</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">SchemaOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
 </code></pre></div>
 Defines the binary serialization schema that the client expects to receive—either as a returned response from a server call or as payload data sent directly from the server.</p>
-<p>The <code>tag</code> parameter specifies the registered <a href="/Serialization">PackIt</a> schema name, which must be registered identically across both client and server environments. </p>
+<p>The <code>tag</code> parameter specifies the registered <a href="../Serialization/">PackIt</a> schema name, which must be registered identically across both client and server environments. </p>
 <div class="admonition info">
 <p class="admonition-title">Payload Position &amp; Serialization</p>
-<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="/Serialization">PackIt</a>.</p>
+<p>The schema payload is always received/provided as the <strong>first argument</strong> (immediately following the <code>Response</code> object). Extra variadic arguments can still be transmitted alongside it, but they will <strong>not</strong> be serialized by <a href="../Serialization/">PackIt</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Server-to-Client Trust</p>
@@ -1650,7 +1650,7 @@ Defines the binary serialization schema that the client expects to receive—eit
 </div>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="/Serialization">PackIt</a> schema.</li>
+<li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="../Serialization/">PackIt</a> schema.</li>
 <li><code>options</code> <em>(<a href="https://asec-team.github.io/PackIt/API/#serialization">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
 </ul>
 <p><strong>Returns:</strong> <code>self</code></p>
@@ -1736,7 +1736,7 @@ By default, routes inherit the global timeout duration set via <a href="#timeout
 Limits the total number of calls an individual user can make to this route. Once a player reaches the specified <code>max</code> invocation limit, access to the endpoint is restricted indefinitely for that user. (e.g., 1 time client loaded signal form the client)</p>
 <div class="admonition info">
 <p class="admonition-title">Valid Calls Count</p>
-<p>Only calls that pass all tampering checks, excluding <a href="/Serialization">PackIt</a> payload validation, are accountable.</p>
+<p>Only calls that pass all tampering checks, excluding <a href="../Serialization/">PackIt</a> payload validation, are accountable.</p>
 </div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -1801,7 +1801,7 @@ This value is only replicated to the opposing peer if status replication is enab
 <p><div class="highlight"><pre><span></span><code><span class="nv">Request</span><span class="p">:</span><span class="nc">Reply</span><span class="p">(...:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
 </code></pre></div>
 Terminates request handling and transmits the provided payload arguments back as the response to the caller.</p>
-<p>If a <a href="/Serialization">PackIt</a> schema is attached to the route, the first table parameter passed is automatically serialized and compressed according to that schema and its options, before transmission across the network.</p>
+<p>If a <a href="../Serialization/">PackIt</a> schema is attached to the route, the first table parameter passed is automatically serialized and compressed according to that schema and its options, before transmission across the network.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>...</code> <em>(any)</em>: The values or payload arguments to return with the response.</li>
@@ -1940,7 +1940,7 @@ Fires whenever a player triggers custom flags, security or tampering validation 
 This signal can be fired by calling <a href="#flag"><code>:Flag()</code></a>, <a href="#drop"><code>:Drop()</code></a> or <a href="#fail"><code>:Fail()</code></a> on a <a href="#request"><code>Request</code></a> object.</p>
 <div class="admonition info">
 <p class="admonition-title">Tampering &amp; Payload Validation</p>
-<p>Whenever the level is <code>3 : CRITICAL</code>, you can consider it a tampering attemp, which includes asserts and errors from <a href="/Serialization">PackIt schema sanitizers</a>, used for payload type-value validation.</p>
+<p>Whenever the level is <code>3 : CRITICAL</code>, you can consider it a tampering attemp, which includes asserts and errors from <a href="../Serialization/">PackIt schema sanitizers</a>, used for payload type-value validation.</p>
 </div>
 <div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">FlagData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nc">LevelName</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CLEAN&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;MODERATE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;CRITICAL&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;CUSTOM&quot;</span><span class="p">,</span>

@@ -663,7 +663,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="nf">require</span><span class="p">(</span><span class="nv">schemas</span><span class="p">)</span>
 </code></pre></div></p>
 <h3 id="usage">Usage</h3>
-<p>You can now configure routes to use serialized payloads, using <a href="/docs/API/#serverschema"><code>:ServerSchema()</code></a> and <a href="/docs/API/#clientschema"><code>:ClientSchema()</code></a>.
+<p>You can now configure routes to use serialized payloads, using <a href="../API/#serverschema"><code>:ServerSchema()</code></a> and <a href="../API/#clientschema"><code>:ClientSchema()</code></a>.
 <div class="highlight"><pre><span></span><code><span class="c1">-- Server</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">FortRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">FortRoute</span><span class="p">)</span>
 
@@ -729,7 +729,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <p>When receiving payloads from clients, you want to make sure they cannot break your server code logic, use sanitizers to conform or assert invalid data.</p>
 <div class="admonition warning">
 <p class="admonition-title">Asserting Invalid Data</p>
-<p>When sanitizers throw errors, FortRoute automatically drops the request and fires <a href="/docs/API.md/#onplayerflagged"><code>.OnPlayerFlagged</code></a> with level <code>3 : CRITICAL</code>, indicating tampering with the payload.</p>
+<p>When sanitizers throw errors, FortRoute automatically drops the request and fires <a href="../API/#onplayerflagged"><code>.OnPlayerFlagged</code></a> with level <code>3 : CRITICAL</code>, indicating tampering with the payload.</p>
 </div>
 <p>View more about sanitizers at <a href="https://asec-team.github.io/PackIt/API/#sanitizers">PackIt Docs</a>.
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">PackIt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">script</span><span class="p">.</span><span class="nv">PackIt</span><span class="p">)</span>
