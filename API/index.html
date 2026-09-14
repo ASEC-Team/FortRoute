@@ -847,6 +847,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#allowunsafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :AllowUnsafe()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#circuitbreaker_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1189,6 +1200,17 @@
     <span class="md-ellipsis">
       
         CircuitBreakerOptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schemaoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SchemaOptions
       
     </span>
   </a>
@@ -1651,7 +1673,7 @@ Defines the binary serialization schema that the client expects to receive—eit
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>tag</code> <em>(string)</em>: The shared identifier for the registered <a href="../Serialization/">PackIt</a> schema.</li>
-<li><code>options</code> <em>(<a href="https://asec-team.github.io/PackIt/API/#serialization">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
+<li><code>options</code> <em>(<a href="#schemaoptions">SchemaOptions</a>, optional)</em>: Configuration settings controlling data serialization and compression strategies.</li>
 </ul>
 <p><strong>Returns:</strong> <code>self</code></p>
 <hr />
@@ -1757,6 +1779,30 @@ Bypasses global system-level checks for this route based on the provided configu
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>opt</code> <em>(IsolationOptions, optional)</em>: Configuration flags determining which global system checks to bypass for this route.</li>
+</ul>
+<p><strong>Returns:</strong> <code>self</code></p>
+<hr />
+<h3 id="allowunsafe"><code>:AllowUnsafe()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Route</span><span class="p">:</span><span class="nc">AllowUnsafe</span><span class="p">(</span><span class="nv">opt</span><span class="p">:</span><span class="w"> </span><span class="nc">UnsafeValuesOptions</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">self</span>
+</code></pre></div>
+Allows unsafe values to pass through the server execution pipeline for this specific route.</p>
+<div class="admonition info">
+<p class="admonition-title">Unsafe Values Serialization</p>
+<p>In serializable payloads, use specific data-types to allow or block these values, view more at <a href="../Serialization/#specialized-data-types">PackIt integration</a>, for example use <code>:number()</code> to allow inf and nan, use <code>:float()</code> or else to block them. Set custom sanitizers to block other values.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">System Middleware Exposure</p>
+<p>If your system shares middleware across many routes, using this method will allow unsafe values to pass through those shared middleware functions as well. Ensure that your route-shared logic is resilient and not vulnerable to handling unexpected numerical inputs.</p>
+</div>
+<p>When invoked without arguments, all unsafe values are allowed by default.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">UnsafeValuesOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">NaN</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="c1">-- Allows NaN (Not-a-Number) values</span>
+<span class="w">    </span><span class="nc">Inf</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="w"> </span><span class="c1">-- Allows positive and negative Infinity values</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>opt</code> <em>(<a href="#unsafevaluesoptions">UnsafeValuesOptions</a>, optional)</em>: Configuration flags determining which unsafe numerical values are permitted to pass.</li>
 </ul>
 <p><strong>Returns:</strong> <code>self</code></p>
 <hr />
@@ -2032,11 +2078,11 @@ Not calling <a href="#send"><code>:Send()</code></a>, <a href="#drop"><code>:Dro
 <p><strong>Returns:</strong> <code>...any</code> <em>(any)</em>: Values to return at the previous <a href="#next"><code>:Next()</code></a> invocation.</p>
 <hr />
 <h3 id="requestoptions"><code>RequestOptions</code></h3>
-<p><div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<p>Configuration options to customize <a href="#requesthandler">RequestHandler</a> execution flow.
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">RequestOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nc">OptionalArgs</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
 <span class="p">}</span>
-</code></pre></div>
-Configuration options to customize <a href="#requesthandler">RequestHandler</a> execution flow.</p>
+</code></pre></div></p>
 <ul>
 <li><code>OptionalArgs</code> <em>(boolean, optional)</em>: Informs the argument tampering validation check that some defined parameters are allowed to be missing, not <code>nil</code>.</li>
 </ul>
@@ -2066,6 +2112,29 @@ Configuration options to customize <a href="#requesthandler">RequestHandler</a> 
 <li><code>MaxFailures</code> <em>(number, optional)</em>: Alias/override for global failure thresholds.</li>
 <li><code>RateWindow</code> <em>(number, optional)</em>: The rolling window size (in seconds) used to track global failure rates. Defaults to <code>10</code>.</li>
 <li><code>TripRate</code> <em>(number, optional)</em>: The ratio of failed-to-total requests (from <code>0.0</code> to <code>1.0</code>) required within <code>RateWindow</code> to trip the circuit globally. Defaults to <code>0.5</code> (50% failure rate).</li>
+</ul>
+<hr />
+<h3 id="schemaoptions"><code>SchemaOptions</code></h3>
+<p>Configuration settings controlling data serialization and compression strategies.
+View more about schema options at <a href="https://asec-team.github.io/PackIt/API/#serialization">PackIt serialization options</a>.</p>
+<p><div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">SchemaOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">SkipSanitize</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?*</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Compress</span><span class="p">:</span><span class="w"> </span><span class="nc">Compression</span><span class="err">?*</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Variant</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Engine</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Mode</span><span class="p">:</span><span class="w"> </span><span class="nc">Mode</span><span class="err">?</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">Compression</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">Type</span><span class="p">:</span><span class="w"> </span><span class="nc">Enum</span><span class="p">.</span><span class="nc">CompressionAlgorithm</span><span class="err">?*</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Threshold</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<p>Behaviour changes from <a href="https://asec-team.github.io/PackIt/API/#serialization">PackIt serialization options</a>:</p>
+<ul>
+<li><code>SkipSanitize</code> <em>(boolean, optional)</em>: true by default for incoming packets originating from the server to the client.</li>
+<li><code>Compress</code> <em>(Compression, optional)</em>: Compression is enabled by default with Type: Enum.CompressionAlgorithm.Zstd, provide a table without Type to disable.</li>
 </ul>
 <hr />
 

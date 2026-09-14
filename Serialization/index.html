@@ -724,6 +724,8 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="w">        </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10</span><span class="p">,</span>
 <span class="w">        </span><span class="nv">Rount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">.01</span><span class="w"> </span><span class="c1">-- Stores two decimals inside int, saves bandwidth over float</span>
 <span class="w">    </span><span class="p">})</span>
+
+<span class="nv">schema</span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span><span class="w"> </span><span class="c1">-- Prebuild logic</span>
 </code></pre></div></p>
 <h3 id="sanitization-validation">Sanitization &amp; Validation</h3>
 <p>When receiving payloads from clients, you want to make sure they cannot break your server code logic, use sanitizers to conform or assert invalid data.</p>
@@ -742,7 +744,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="w">            </span><span class="kr">end</span><span class="p">,</span>
 <span class="w">            </span><span class="p">...</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}):</span><span class="nc">Build</span><span class="p">()</span>
 </code></pre></div></p>
 <p>With asserting, value tampering protection:
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">FortRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">FortRoute</span><span class="p">)</span>
@@ -765,7 +767,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="w">            </span><span class="kr">end</span><span class="p">,</span>
 <span class="w">            </span><span class="p">...</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}):</span><span class="nc">Build</span><span class="p">()</span>
 </code></pre></div></p>
 
 
