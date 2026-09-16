@@ -739,6 +739,15 @@
 <td style="text-align: left;">Validates parameter count against handler signatures on the server to detect tampered or missing call parameters.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Unsafe Parameters Protection</strong></td>
+<td style="text-align: left;">Parameter Validation</td>
+<td style="text-align: left;">Request provided unsafe values</td>
+<td style="text-align: left;"><code>400</code></td>
+<td style="text-align: left;"><code>"Bad Request, Unsafe value."</code></td>
+<td style="text-align: left;"><code>CRITICAL</code></td>
+<td style="text-align: left;">Blocks requests providing unsafe parameters, configurable using <a href="../API/#allowunsafe"><code>:AllowUnsafe()</code></a>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Schema Validation</strong></td>
 <td style="text-align: left;">Payload Tampering</td>
 <td style="text-align: left;">Transmitted argument data type does not conform to defined schema types or Custom PackIt sanitizer asserts during payload validation.</td>
