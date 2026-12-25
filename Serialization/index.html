@@ -261,6 +261,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="../Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../Security/" class="md-tabs__link">
         
   
@@ -422,6 +460,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Security/" class="md-nav__link">
         
   
@@ -542,6 +634,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-a-call-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a call costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sending-only-what-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending only what changed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -643,8 +757,9 @@
 
 <h1 id="serialization">Serialization</h1>
 <p>FortRoute allows data binary serialization, type-value validation, compression, and more by integrating <a href="https://asec-team.github.io/PackIt/">PackIt</a>.</p>
+<p>PackIt is optional. Only routes with a <a href="../API/#serverschema"><code>:ServerSchema()</code></a> or <a href="../API/#clientschema"><code>:ClientSchema()</code></a> need it, and error without it. On the others, arguments travel through the remote as in any <code>RemoteEvent</code> or <code>RemoteFunction</code>, with the same limits and checks as usual.</p>
 <h2 id="integration">Integration</h2>
-<p>Integrating PackIt is super easy, once PackIt module its in your game, just make sure to require it on both Server and Client side, and define shared schemas. FortRoute will automatically be able to access it anytime, in any location.</p>
+<p>Integrating PackIt is super easy, once the PackIt module is in your game, just make sure to require it on both Server and Client side, and define shared schemas. FortRoute will automatically be able to access it anytime, in any location.</p>
 <h3 id="setup">Setup</h3>
 <p>Create one or many shared schema modules to require, and define schemas of various types, such dictionaries, tuples and lists, using PackIt.
 Provide unique name and aliases to each schema, FortRoute will access throught them.</p>
@@ -699,6 +814,85 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="nv">res</span><span class="p">,</span><span class="w"> </span><span class="nv">data</span><span class="p">,</span><span class="w"> </span><span class="nv">arg</span><span class="p">)</span><span class="w"> </span><span class="c1">--&gt; { Success: true, Status: 200, Took: 0.01 }, { Content = &quot;Hello World!&quot; }, &quot;arg&quot;</span>
 <span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
+<h3 id="what-a-call-costs">What a call costs</h3>
+<p>A call is sent as one buffer, followed by the arguments that are not in the schema. The buffer holds the payload, without PackIt's header, and only the fields the call needs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: left;">When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Flags</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Always, when there is a buffer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Route id</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">With <a href="../API/#aggregate"><code>.aggregate()</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Request id</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">On <code>"AsyncResponse"</code> routes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Status</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">On replies, with <a href="../API/#replicatestatus"><code>.replicateStatus()</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Payload</td>
+<td style="text-align: right;">its size</td>
+<td style="text-align: left;">On routes with a schema</td>
+</tr>
+</tbody>
+</table>
+<p>A call that needs none of them sends no buffer at all. In a <a href="../API/#batchable">batch</a>, each call also has its payload length and its number of other arguments, 1 byte each under 255. See <a href="../Performance/">Performance</a> for sizes and times against other libraries.</p>
+<div class="admonition tip">
+<p class="admonition-title">Is compression worth it?</p>
+<p>Compression is on by default from 128 bytes, and kept only when it makes the payload smaller. Roblox also compresses buffers by itself, so on numbers and ids we measured no clear gain, while repetitive text of 4 KB used about 40% less bandwidth. If a route sends large numeric payloads often, <code>Compress = {}</code> saves the CPU time.</p>
+</div>
+<h3 id="sending-only-what-changed">Sending only what changed</h3>
+<p>A route can use a PackIt <a href="https://asec-team.github.io/PackIt/API/#patch">patch</a> as its schema: the same fields, each one can be left out. The whole record and its changes go through the same route, and FortRoute does not treat them differently: every check, limit and <a href="../API/#batchable">batch</a> works as usual.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Shared</span>
+<span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Enemy&quot;</span><span class="p">):</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">):</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Health&quot;</span><span class="p">):</span><span class="nc">floatVec3</span><span class="p">(</span><span class="s2">&quot;Position&quot;</span><span class="p">):</span><span class="nc">Build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;EnemyPatch&quot;</span><span class="p">)</span>
+
+<span class="c1">-- Server</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Enemy&quot;</span><span class="p">):</span><span class="nc">ClientSchema</span><span class="p">(</span><span class="s2">&quot;EnemyPatch&quot;</span><span class="p">)</span>
+<span class="nv">route</span><span class="p">:</span><span class="nc">Call</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nv">enemy</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Everything</span>
+<span class="nv">route</span><span class="p">:</span><span class="nc">Call</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">80</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Only what changed</span>
+
+<span class="c1">-- Client</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">enemy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Enemy&quot;</span><span class="p">):</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;EnemyPatch&quot;</span><span class="p">):</span><span class="nc">Apply</span><span class="p">(</span><span class="nv">enemy</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<p>Your system decides what to send and to whom, see <a href="../Usages/#replicating-live-state">Replicating Live State</a>. When fields change often, <a href="../API/#throttlecall"><code>:ThrottleCall()</code></a> puts the patches of a time window together and sends them as one.</p>
+<p>A route does not have to carry the whole schema either: <a href="https://asec-team.github.io/PackIt/Usages/#one-schema-three-ways"><code>:SubSchema()</code></a> takes one part of it, such as a single item of the inventory.</p>
+<div class="admonition warning">
+<p class="admonition-title">Where Patches Work</p>
+<ul>
+<li>Not on <a href="../API/#global-route"><code>Global</code></a> routes, nor with the <code>Variant</code> or <code>Engine</code> options: those need a whole record.</li>
+<li>On <code>"Unreliable"</code> routes a lost patch leaves its fields wrong until they are sent again. Send small whole records there instead.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Every Patch Has to Arrive, in Order</p>
+<p>The next whole record repairs one that was lost. The next patch does not: a field nobody sends again stays wrong.</p>
+<ul>
+<li><strong>Refused calls.</strong> A call over a rate limit, cooldown or <a href="../API/#threshold">threshold</a>, or stopped by an open circuit breaker, is lost. From the client use <a href="../API/#throttlecall"><code>:ThrottleCall()</code></a>, which keeps what the client's own rate limit, cooldown or debounce refuses. When it must not be lost, use an <code>"AsyncResponse"</code> route and send the whole record again if it fails.</li>
+<li><strong>Handlers that wait.</strong> If a middleware or a handler yields before <code>:Apply()</code>, the next patch is applied first. Apply it before anything that waits.</li>
+<li><strong>Players who join.</strong> Send them the whole record before any patch. Clients should ask for the route as soon as they start: calls for a route they have not asked for yet are kept, but only up to a limit (256 with <a href="../API/#aggregate"><code>.aggregate()</code></a>).</li>
+<li><strong>Two ways of sending.</strong> A <code>:Call()</code> passes the throttled calls still waiting: use only one of the two for the same data.</li>
+</ul>
+</div>
 <h2 id="payload-validation">Payload Validation</h2>
 <p>PackIt also allows to automatically sanitize or flag invalid type-value payloads, making your code bulletproof to exploiters.</p>
 <h3 id="specialized-data-types">Specialized data types</h3>
@@ -708,7 +902,9 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <p>Choosing the right type and its settings is crucial to prevent exploiting and saving on bandwidth, for example:</p>
 <ul>
 <li><code>:number()</code> allows <code>nan</code> and <code>non finite</code> values, <code>nan</code> always result <code>true</code> in number comparison checks, use <code>:int()</code>, <code>:float()</code> or others instead.</li>
+<li><code>:auto()</code> lets <code>nan</code> and <code>inf</code> through too: use a fixed type, or a <a href="#sanitization-validation">sanitizer</a> that refuses them.</li>
 <li><code>:id()</code> only allows positive, integer <code>float</code> values up to <code>QWORD</code>.</li>
+<li>PackIt has <a href="https://asec-team.github.io/PackIt/API/#small-numbers">small types</a> for data sent many times per second: 2-byte floats, <code>:angle()</code> in 1 or 2 bytes, and <code>:qcframe()</code>, a <code>CFrame</code> in 18 bytes instead of 48.</li>
 <li>use <code>Round</code> to make decimal numbers use <code>:int()</code> or <code>:uint()</code> values range to save on bandwidth.</li>
 <li>many other types with pro and cons.</li>
 </ul>
@@ -717,12 +913,12 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">PackIt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">script</span><span class="p">.</span><span class="nv">PackIt</span><span class="p">)</span>
 
 <span class="kd">local</span><span class="w"> </span><span class="nv">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">()</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">number</span><span class="p">(</span><span class="s2">&quot;Float&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;QWORD&quot;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- allows nan, both defaults at DWORD</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">number</span><span class="p">(</span><span class="s2">&quot;Number&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;QWORD&quot;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- allows nan, both defaults at DWORD</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">float</span><span class="p">(</span><span class="s2">&quot;Float&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;QWORD&quot;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- does not allow nan</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">int</span><span class="p">(</span><span class="s2">&quot;Decimal&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="p">,</span>
 <span class="w">        </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10</span><span class="p">,</span>
-<span class="w">        </span><span class="nv">Rount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">.01</span><span class="w"> </span><span class="c1">-- Stores two decimals inside int, saves bandwidth over float</span>
+<span class="w">        </span><span class="nv">Round</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">.01</span><span class="w"> </span><span class="c1">-- Stores two decimals inside int, saves bandwidth over float</span>
 <span class="w">    </span><span class="p">})</span>
 
 <span class="nv">schema</span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span><span class="w"> </span><span class="c1">-- Prebuild logic</span>
@@ -731,7 +927,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <p>When receiving payloads from clients, you want to make sure they cannot break your server code logic, use sanitizers to conform or assert invalid data.</p>
 <div class="admonition warning">
 <p class="admonition-title">Asserting Invalid Data</p>
-<p>When sanitizers throw errors, FortRoute automatically drops the request and fires <a href="../API/#onplayerflagged"><code>.OnPlayerFlagged</code></a> with level <code>3 : CRITICAL</code>, indicating tampering with the payload.</p>
+<p>When sanitizers throw errors, FortRoute automatically drops the request and fires <a href="../API/#onplayerflagged"><code>.OnPlayerFlagged</code></a> with level <code>3 : CRITICAL</code>, indicating tampering with the payload. The handler does not run, and neither does it when a route with a schema receives no payload.</p>
 </div>
 <p>View more about sanitizers at <a href="https://asec-team.github.io/PackIt/API/#sanitizers">PackIt Docs</a>.
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">PackIt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">script</span><span class="p">.</span><span class="nv">PackIt</span><span class="p">)</span>
@@ -740,7 +936,7 @@ Provide unique name and aliases to each schema, FortRoute will access throught t
 <span class="w">    </span><span class="p">:</span><span class="nc">int</span><span class="p">(</span><span class="s2">&quot;Stars&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Sanitize by clamping the value, does not flag for tampering.</span>
-<span class="w">                </span><span class="kr">return</span><span class="w"> </span><span class="nb">math</span><span class="p">.</span><span class="nf">clamp</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span>
+<span class="w">                </span><span class="kr">return</span><span class="w"> </span><span class="nb">math</span><span class="p">.</span><span class="nf">clamp</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Returning nothing keeps the value</span>
 <span class="w">            </span><span class="kr">end</span><span class="p">,</span>
 <span class="w">            </span><span class="p">...</span>
 <span class="w">        </span><span class="p">}</span>

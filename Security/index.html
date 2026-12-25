@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://asec-team.github.io/FortRoute/Security/">
       
       
-        <link rel="prev" href="../API/">
+        <link rel="prev" href="../Performance/">
       
       
         <link rel="next" href="../Serialization/">
@@ -259,6 +259,44 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -419,6 +457,60 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -482,41 +574,90 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#security-tampering" class="md-nav__link">
+  <a href="#what-every-route-gets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Security &amp; Tampering
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Security &amp; Tampering">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#payload-validation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Payload Validation
+        What Every Route Gets
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#control-the-traffic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Features
+        Control the Traffic
       
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#trust-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-your-own-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Your Own Checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stay-up-when-something-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stay Up When Something Breaks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-everything-act-in-one-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Everything, Act in One Place
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All Together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status Codes
+      
+    </span>
+  </a>
   
 </li>
       
@@ -602,189 +743,235 @@
   
 
 
-<h1 id="security">Security</h1>
-<h2 id="security-tampering">Security &amp; Tampering</h2>
-<p>The following table summarizes all protection mechanisms, rate limits, payload controls, circuit breakers, and anti-tampering features provided by the <strong>FortRoute</strong> and <strong>PackIt</strong> framework, along with recommended status codes, error messages, flag levels, and detailed descriptions.</p>
-<h3 id="payload-validation">Payload Validation</h3>
-<p>Payload validation, sanitization, serialization, compression and more is provided by PackIt, see how to easily <a href="../Serialization/">integrate</a> it easily.</p>
-<h3 id="features">Features</h3>
+<h1 id="security"><strong>Security</strong></h1>
+<p>Anything a client sends can be forged. FortRoute checks every call before your code sees it, refuses what does not belong, and tells you who sent it. The basics are on from the start; everything else is one line on the route.</p>
+<hr />
+<h2 id="what-every-route-gets">What Every Route Gets</h2>
+<p>No setup needed. These protect every route from the first call:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Feature</th>
-<th style="text-align: left;">Category</th>
-<th style="text-align: left;">Trigger</th>
-<th style="text-align: left;">Status Code</th>
-<th style="text-align: left;">Error Message</th>
-<th style="text-align: left;">Level</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Protection</th>
+<th style="text-align: left;">What it does for you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Unauthorized Connection Check</strong></td>
-<td style="text-align: left;">Connection / Security</td>
-<td style="text-align: left;">Request sent before <code>.connect(player)</code> or after <code>.disconnect(player)</code>.</td>
-<td style="text-align: left;"><code>401</code> / <code>429</code></td>
-<td style="text-align: left;"><code>"Unauthorized, Not Connected."</code> / <code>"Request Dropped, Player Not Connected."</code></td>
-<td style="text-align: left;"><code>CLEAN</code> / <code>CRITICAL</code></td>
-<td style="text-align: left;">Restricts network requests from unauthenticated or unready players (e.g., during pre-join setup or data loading).</td>
+<td style="text-align: left;"><strong>Tamper detection</strong></td>
+<td style="text-align: left;">Calls that were forged, altered or sent around FortRoute are refused and flagged.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Global Rate Limiter</strong></td>
-<td style="text-align: left;">Rate Limiting</td>
-<td style="text-align: left;">Exceeds global limits.</td>
-<td style="text-align: left;"><code>429</code></td>
-<td style="text-align: left;"><code>"Global RateLimited"</code></td>
-<td style="text-align: left;"><code>CLEAN</code> / <code>CRITICAL</code></td>
-<td style="text-align: left;">Restricts total request frequency across all non-isolated routes system-wide to prevent network flooding and request spam.</td>
+<td style="text-align: left;"><strong>Connection gate</strong></td>
+<td style="text-align: left;">Nothing gets in until you <a href="../API/#connect">connect</a> the player, so handlers never run before their data is loaded.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Route Rate Limiter</strong></td>
-<td style="text-align: left;">Rate Limiting</td>
-<td style="text-align: left;">Exceeds route-specific limit.</td>
-<td style="text-align: left;"><code>429</code></td>
-<td style="text-align: left;"><code>"Route RateLimited for calling user."</code></td>
-<td style="text-align: left;"><code>CLEAN</code> / <code>CRITICAL</code></td>
-<td style="text-align: left;">Restricts request frequency for a specific route endpoint, independent of global rate limits.</td>
+<td style="text-align: left;"><strong>Argument checks</strong></td>
+<td style="text-align: left;">A call with missing or extra arguments never reaches a handler with fixed parameters.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Cooldown Rest Period</strong></td>
-<td style="text-align: left;">Cooldown / Spam</td>
-<td style="text-align: left;">Request attempted before compulsory rest period expires.</td>
-<td style="text-align: left;"><code>429</code></td>
-<td style="text-align: left;"><code>"Route Cooldown for calling user."</code></td>
-<td style="text-align: left;"><code>CLEAN</code> / <code>CRITICAL</code></td>
-<td style="text-align: left;">Enforces a mandatory waiting period between consecutive requests on a route to prevent rapid invocation.</td>
+<td style="text-align: left;"><strong>Size and depth limits</strong></td>
+<td style="text-align: left;">Oversized and deeply nested payloads are refused. <a href="../API/#threshold">Change them</a> for the whole game or for one route.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Penalty Cooldown Reset</strong></td>
-<td style="text-align: left;">Cooldown / Spam</td>
-<td style="text-align: left;">Request attempted during active cooldown with <code>spam: true</code>.</td>
-<td style="text-align: left;"><code>429</code></td>
-<td style="text-align: left;"><code>"Route Cooldown for calling user."</code></td>
-<td style="text-align: left;"><code>CLEAN</code> / <code>CRITICAL</code></td>
-<td style="text-align: left;">Punishes rapid request spamming by resetting the cooldown timer back to its full duration on every invalid attempt.</td>
+<td style="text-align: left;"><strong>Unsafe numbers</strong></td>
+<td style="text-align: left;"><code>nan</code> and <code>inf</code> are refused wherever they hide: in tables, vectors and CFrames too. Routes that need them can <a href="../API/#allowunsafe">allow them</a>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Request Timeout</strong></td>
-<td style="text-align: left;">Timeout</td>
-<td style="text-align: left;">Request processing duration exceeds time limit.</td>
-<td style="text-align: left;"><code>504</code> / <code>408</code></td>
-<td style="text-align: left;"><code>"Request Timed Out."</code> / <code>"Request Timed Out, Peer failed to reply"</code></td>
-<td style="text-align: left;"><code>CLEAN</code></td>
-<td style="text-align: left;">Aborts and drops pending network requests that fail to resolve within the time threshold.</td>
+<td style="text-align: left;"><strong>Timeouts</strong></td>
+<td style="text-align: left;">A peer that never answers cannot keep your code waiting: calls <a href="../API/#timeout">give up</a> by themselves.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Payload Size Limit</strong></td>
-<td style="text-align: left;">Payload / Bandwidth</td>
-<td style="text-align: left;">Incoming request payload byte size exceeds threshold.</td>
-<td style="text-align: left;"><code>413</code></td>
-<td style="text-align: left;"><code>"Payload Threshold Exceeded."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Rejects oversized data payloads to protect server bandwidth and memory from large binary/packet attacks.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Payload Depth Limit</strong></td>
-<td style="text-align: left;">Payload / Nesting</td>
-<td style="text-align: left;">Argument table depth exceeds limit.</td>
-<td style="text-align: left;"><code>413</code></td>
-<td style="text-align: left;"><code>"Payload Threshold Exceeded."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Rejects deeply nested data structures to prevent stack overflow, memory exhaustion, or costly recursive processing.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Per-Player Debounce Lock</strong></td>
-<td style="text-align: left;">Concurrency</td>
-<td style="text-align: left;">Player dispatches a request while their previous request is still executing.</td>
-<td style="text-align: left;"><code>429</code></td>
-<td style="text-align: left;"><code>"Route Debounced for calling user."</code></td>
-<td style="text-align: left;"><code>CLEAN</code></td>
-<td style="text-align: left;">Prevents a single player from sending multiple concurrent requests to the same endpoint until the active request resolves.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Route Debounce Lock</strong></td>
-<td style="text-align: left;">Concurrency</td>
-<td style="text-align: left;">Any player dispatches a request while the route is actively processing.</td>
-<td style="text-align: left;"><code>409</code></td>
-<td style="text-align: left;"><code>"Route is busy."</code></td>
-<td style="text-align: left;"><code>CLEAN</code></td>
-<td style="text-align: left;">Locks an entire route globally across all clients, allowing only one request to execute at a time system-wide.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Invocation Count Cap</strong></td>
-<td style="text-align: left;">Usage Limit</td>
-<td style="text-align: left;">Player invocation count exceeds maximum allowed uses.</td>
-<td style="text-align: left;"><code>401</code></td>
-<td style="text-align: left;"><code>"Forbidden, Access Limit Reached."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Indefinitely restricts access to an endpoint once a player reaches their maximum permitted invocation allowance.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Circuit Breaker Trip</strong></td>
-<td style="text-align: left;">Circuit Breaker</td>
-<td style="text-align: left;">Failures/errors exceed configured trip thresholds.</td>
-<td style="text-align: left;"><code>503</code></td>
-<td style="text-align: left;"><code>"Service Unavailable, Circuit Breaker Open."</code></td>
-<td style="text-align: left;"><code>CLEAN</code></td>
-<td style="text-align: left;">Temporarily trips a route or user into an isolated cooldown state when failure rates spike, preventing cascading system crashes.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Runtime Arity Validation</strong></td>
-<td style="text-align: left;">Parameter Validation</td>
-<td style="text-align: left;">Number of arguments provided does not match fixed handler parameters.</td>
-<td style="text-align: left;"><code>400</code></td>
-<td style="text-align: left;"><code>"Bad Request, {source} {script}:{line}:{fn} Parameters Mismatch, Expected {x} got {y}."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Validates parameter count against handler signatures on the server to detect tampered or missing call parameters.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Unsafe Parameters Protection</strong></td>
-<td style="text-align: left;">Parameter Validation</td>
-<td style="text-align: left;">Request provided unsafe values</td>
-<td style="text-align: left;"><code>400</code></td>
-<td style="text-align: left;"><code>"Bad Request, Unsafe value."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Blocks requests providing unsafe parameters, configurable using <a href="../API/#allowunsafe"><code>:AllowUnsafe()</code></a>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Schema Validation</strong></td>
-<td style="text-align: left;">Payload Tampering</td>
-<td style="text-align: left;">Transmitted argument data type does not conform to defined schema types or Custom PackIt sanitizer asserts during payload validation.</td>
-<td style="text-align: left;"><code>422</code></td>
-<td style="text-align: left;"><code>"Bad Payload for Schema {name}: {PackIt-Error}"</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Drops request and triggers security flag when custom assertion or type validation rules fail during schema deserialization at server-side.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Routing &amp; Endpoint</strong></td>
-<td style="text-align: left;">Endpoint / Pathing</td>
-<td style="text-align: left;">Endpoint Not Found.</td>
-<td style="text-align: left;"><code>404</code></td>
-<td style="text-align: left;"><code>"Bad Request, No Endpoint."</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">The requested network path or route name does not exist on the receiving peer.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Pipeline Failure</strong></td>
-<td style="text-align: left;">Internal Pipeline</td>
-<td style="text-align: left;">Handled Execution Exception.</td>
-<td style="text-align: left;"><code>500</code></td>
-<td style="text-align: left;"><code>"Internal Server/Client Error: {err}"</code> / <code>"Internal Pipeline Error: {err}"</code></td>
-<td style="text-align: left;"><code>CLEAN</code></td>
-<td style="text-align: left;">An unhandled exception or runtime error occurred while processing the request pipeline.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Internal Anti-Tampering</strong></td>
-<td style="text-align: left;">Security Violations</td>
-<td style="text-align: left;">Exploiter attempted to inject or manipulate internal FortRoute protocols.</td>
-<td style="text-align: left;"><code>403</code></td>
-<td style="text-align: left;"><code>"Bad Request, Tampering with route ids."</code> / <code>"Bad Request, Tampering with batch requests."</code> / <code>"Bad Request, Tampering with restricted requests."</code> / <code>"Bad Request, Tampering status system."</code> / <code>...</code></td>
-<td style="text-align: left;"><code>CRITICAL</code></td>
-<td style="text-align: left;">Protects core system routing, batch frames, restricted routes, and status replication systems against payload tampering.</td>
+<td style="text-align: left;"><strong>Error isolation</strong></td>
+<td style="text-align: left;">An error in one handler ends that request only, with a clear status for the caller.</td>
 </tr>
 </tbody>
 </table>
+<p>Clients check their own calls the same way before sending them. A legit player rarely fails a check on the server, so what the server flags is worth looking at.</p>
+<hr />
+<h2 id="control-the-traffic">Control the Traffic</h2>
+<p>Decide how often each route can be used, and by whom:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../API/#ratelimit">Global rate limit</a></td>
+<td style="text-align: left;">Cap the calls of a player across the whole game.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#ratelimit_1">Route rate limit</a></td>
+<td style="text-align: left;">Cap the calls to one route.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#cooldown">Cooldown</a></td>
+<td style="text-align: left;">Leave time between two calls. As a penalty, spamming makes the wait start again.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#debounce">Debounce</a></td>
+<td style="text-align: left;">Finish one request before the next, for each player or for the whole server. Stops double purchases.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#count">Count</a></td>
+<td style="text-align: left;">Allow a number of calls per player, such as a single "loaded" signal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#isolate">Isolation</a></td>
+<td style="text-align: left;">Keep a busy route out of the global limits, so it does not use up everyone else's.</td>
+</tr>
+</tbody>
+</table>
+<p>Limits allow for normal network delay, so players on a slow connection are not punished for it. <a href="../API/#batchable">Batched</a> calls keep the limits of their own route: one bad call is refused alone.</p>
+<hr />
+<h2 id="trust-the-data">Trust the Data</h2>
+<p>Add a <a href="../Serialization/">PackIt</a> schema, and handlers only receive data in the shape you declared:</p>
+<ul>
+<li><strong>Types and ranges</strong>: every field is checked against its type and size.</li>
+<li><strong>Your own rules</strong>: <a href="../Serialization/">sanitizers</a> refuse or correct values, such as a negative price or a name that is too long.</li>
+<li><strong>No missing data</strong>: a call without its payload is refused before the handler runs.</li>
+<li><strong>Safe compression</strong>: compressed payloads that would expand too much are refused before they are opened.</li>
+<li><strong>Both directions</strong>: replies from clients are checked too, not only their calls.</li>
+</ul>
+<hr />
+<h2 id="add-your-own-checks">Add Your Own Checks</h2>
+<p><a href="../API/#use">Middlewares</a> run before your handlers, for one route or for everything under a path:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="s2">&quot;Market/*&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">:</span><span class="nc">GetAttribute</span><span class="p">(</span><span class="s2">&quot;DataLoaded&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">        </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">SetStatus</span><span class="p">(</span><span class="mf">403</span><span class="p">):</span><span class="nc">Drop</span><span class="p">(</span><span class="s2">&quot;Data not loaded&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Next</span><span class="p">()</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<p>Every route under <code>Market</code> is now covered, also the ones you add later. See <a href="../Usages/#one-check-for-a-whole-system">One Check for a Whole System</a>.</p>
+<hr />
+<h2 id="stay-up-when-something-breaks">Stay Up When Something Breaks</h2>
+<p><a href="../API/#circuitbreaker">Circuit breakers</a> stop calling what keeps failing, then try again by themselves:</p>
+<ul>
+<li>Failures are counted for each player and for the whole route.</li>
+<li>The wait grows when a service keeps failing, and ends when it recovers.</li>
+<li>Your own code can count a request as failed with <a href="../API/#fail"><code>:Fail()</code></a>.</li>
+<li><a href="../API/#oncircuitchanged"><code>OnCircuitChanged</code></a> tells you when a route closes and opens.</li>
+</ul>
+<p>See <a href="../Usages/#when-a-service-fails">When a Service Fails</a>.</p>
+<hr />
+<h2 id="see-everything-act-in-one-place">See Everything, Act in One Place</h2>
+<p>Checks report to one signal, <a href="../API/#onplayerflagged"><code>OnPlayerFlagged</code></a>, with the player, the route, the reason and a level:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Level</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CLEAN</code></td>
+<td style="text-align: left;">Everyday refusals: double clicks, timeouts, a service that is down.</td>
+<td style="text-align: left;">Nothing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MODERATE</code></td>
+<td style="text-align: left;">Over a limit, or refused by the client's own checks.</td>
+<td style="text-align: left;">Keep an eye on it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CRITICAL</code></td>
+<td style="text-align: left;">The server received a call that a normal client should not send.</td>
+<td style="text-align: left;">Count them, and act when they repeat.</td>
+</tr>
+</tbody>
+</table>
+<p>Handlers can flag players too, with any level: <code>req:Drop("Shot through a wall", 2)</code>.</p>
+<p>When you decide to act, <a href="../API/#blockuserpath">block</a> a player from one route or a whole group, for the rest of the session. Everything else keeps working for them, and blocked calls cost almost nothing.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do Not Ban on a Single Flag</p>
+<p>Unusual network conditions, or a mistake in your own code, can cause a flag now and then. Act on players who repeat them. See <a href="../Usages/#moderation-from-one-place">Moderation From One Place</a>.</p>
+</div>
+<hr />
+<h2 id="all-together">All Together</h2>
+<p>A purchase route, with a limit for each thing that can go wrong:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">Purchase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Economy/Purchase&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;AsyncResponse&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="s2">&quot;PurchaseRequest&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Only valid orders</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Threshold</span><span class="p">(</span><span class="mf">256</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Orders are small</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">RateLimit</span><span class="p">(</span><span class="mf">20</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">)</span><span class="w">               </span><span class="c1">-- 20 per minute</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Cooldown</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">             </span><span class="c1">-- Spamming makes the wait start again</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Debounce</span><span class="p">()</span><span class="w">                      </span><span class="c1">-- One purchase at a time</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">CircuitBreaker</span><span class="p">()</span><span class="w">                </span><span class="c1">-- Stop when the shop is failing</span>
+
+<span class="nv">Purchase</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="nv">order</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Reply</span><span class="p">(</span><span class="nf">buy</span><span class="p">(</span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">,</span><span class="w"> </span><span class="nv">order</span><span class="p">))</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">What Stays Yours</p>
+<p>FortRoute makes sure a call is well formed, allowed and on time. Whether the player can afford the item, or is close enough to open the door, is for your game to check on the server.</p>
+</div>
+<hr />
+<h2 id="status-codes">Status Codes</h2>
+<p>With <a href="../API/#replicatestatus"><code>.replicateStatus()</code></a> the caller learns why a request was refused, so your interface can react:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;">Success.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>400</code></td>
+<td style="text-align: left;">The call is not valid: wrong arguments or unsafe values.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>401</code></td>
+<td style="text-align: left;">The player is not connected, or has used all the calls allowed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>403</code></td>
+<td style="text-align: left;">Blocked, or refused as tampering.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>404</code></td>
+<td style="text-align: left;">There is no such endpoint.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>408</code> / <code>504</code></td>
+<td style="text-align: left;">No answer in time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>409</code></td>
+<td style="text-align: left;">The route is busy with another request.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>413</code></td>
+<td style="text-align: left;">The payload is too big or too deep.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>422</code></td>
+<td style="text-align: left;">The data does not fit its schema.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>429</code></td>
+<td style="text-align: left;">Too many calls, too soon.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>500</code></td>
+<td style="text-align: left;">An error while handling the request.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>503</code></td>
+<td style="text-align: left;">The circuit breaker is open: try again later.</td>
+</tr>
+</tbody>
+</table>
+<p>You can send your own with <a href="../API/#setstatus"><code>:SetStatus()</code></a>. A call stopped by the client's own checks is never sent and has no response: check for <code>nil</code> first, as in <a href="../#getting-started">Getting Started</a>.</p>
 
 
 

@@ -261,6 +261,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="Security/" class="md-tabs__link">
         
   
@@ -437,6 +475,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#as-small-as-the-fast-libraries-with-the-security-built-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As Small as the Fast Libraries, With the Security Built In
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#architectural-highlights" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -492,6 +541,60 @@
     
   
     API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -618,7 +721,49 @@
 <p>Check out PackIt and more products at <strong><a href="https://asec-team.github.io/">ASEC Team</a></strong></p>
 <hr />
 <h2 id="communication-protocols-route-types">Communication Protocols &amp; Route Types</h2>
-<p>FortRoute abstracts standard Roblox <code>RemoteEvent</code>, <code>RemoteFunction</code>, and <code>UnreliableRemoteEvent</code> objects into strictly typed <a href="API/#route">Routes</a>, using <a href="API/#aggregate">multiple or one-per-kind</a> instance. By declaring the intent of the route, the framework automatically enforces protocol rules to be used in the <a href="API/#routetype">comunication models</a>. Also providing usefull transmission features to improve network performances, such <a href="API/#throttlecall">ThrottleCall</a> and <a href="API/#batchable">Batching</a>.</p>
+<p>FortRoute abstracts standard Roblox <code>RemoteEvent</code>, <code>RemoteFunction</code>, and <code>UnreliableRemoteEvent</code> objects, and server-to-server <code>MessagingService</code> messages, into strictly typed <a href="API/#route">Routes</a>, using <a href="API/#aggregate">multiple or one-per-kind</a> instance. By declaring the intent of the route, the framework automatically enforces protocol rules to be used in the <a href="API/#routetype">comunication models</a>. Also providing usefull transmission features to improve network performances, such <a href="API/#throttlecall">ThrottleCall</a> and <a href="API/#batchable">Batching</a>.</p>
+<hr />
+<h2 id="as-small-as-the-fast-libraries-with-the-security-built-in">As Small as the Fast Libraries, With the Security Built In</h2>
+<p>A call with a schema takes the bytes of its data plus 1, as with Packet and ByteNet: 14 bytes for a move that takes about 35 in a plain <code>RemoteEvent</code>. On top of that, every call that reaches your handlers has already been checked for size, rate, number of arguments and types. Those checks take time: libraries that skip them are several times faster per call. <a href="Performance/">Performance</a> has all the numbers.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="API/#throttlecall">Throttling that keeps the last value</a></strong></td>
+<td style="text-align: left;">Call it every frame. The newest value is sent a few times per second, and <a href="Usages/#settings-changed-one-at-a-time">patches</a> are put together so no field is lost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#replicating-live-state">Only what changed</a></strong></td>
+<td style="text-align: left;">One route for the whole record and for its changes: one field of an enemy is 4 bytes instead of 45.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#moderation-from-one-place">One place for moderation</a></strong></td>
+<td style="text-align: left;">Every refused call says who, where, why and how serious it is.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#one-check-for-a-whole-system">Whole systems at once</a></strong></td>
+<td style="text-align: left;">A middleware on <code>Market/*</code> protects every route under it, also future ones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#when-a-service-fails">Failures that do not spread</a></strong></td>
+<td style="text-align: left;">Circuit breakers stop calling what is down, and try again by themselves.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#testing-without-a-second-player">Tests without a second player</a></strong></td>
+<td style="text-align: left;">Run a route's handlers locally with mock data.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="Usages/#messages-between-servers">Every server</a></strong></td>
+<td style="text-align: left;">The same routes, schemas and middlewares over <code>MessagingService</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Not sure where to start? See <a href="Usages/#which-tool-do-i-use">Which Tool Do I Use?</a></p>
 <hr />
 <h2 id="architectural-highlights">Architectural Highlights</h2>
 <p>Roblox network remotes are inherently exposed to exploiter tampering, unexpected packet spam, malformed payloads, and unhandled runtime exceptions. FortRoute acts as an authoritative shield, isolating your server-side business logic from malicious or erratic client behavior.</p>
@@ -634,54 +779,83 @@
 </ul>
 <hr />
 <h2 id="getting-started">Getting Started</h2>
+<p>A shop purchase, from the shared data to the client. First the <a href="Serialization/">PackIt</a> schema, in a module both sides require:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- ReplicatedStorage.Schemas</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">PackIt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">PackIt</span><span class="p">)</span>
+
+<span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;PurchaseOrder&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;ItemId&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Quantity&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kr">function</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="nv">value</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">99</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Invalid quantity&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+
+<span class="kr">return</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
+<p>Then the server:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">FortRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">FortRoute</span><span class="p">)</span>
+<span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">Schemas</span><span class="p">)</span>
 
-<span class="c1">-- 1. Establish System Guardrails (Must precede route initialization)</span>
+<span class="c1">-- 1. Limits for the whole game, before any route</span>
 <span class="nv">FortRoute</span>
-<span class="w">    </span><span class="p">.</span><span class="nv">ratelimit</span><span class="p">(</span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">)</span><span class="w">               </span><span class="c1">-- Global rate limit: 60 requests / minute</span>
-<span class="w">    </span><span class="p">.</span><span class="nv">threshold</span><span class="p">(</span><span class="mf">8192</span><span class="p">,</span><span class="w"> </span><span class="mf">32</span><span class="p">)</span><span class="w">             </span><span class="c1">-- Global maximums: 8 KB payload size, 32 table depth</span>
-<span class="w">    </span><span class="p">.</span><span class="nv">circuitBreaker</span><span class="p">({</span><span class="w"> </span><span class="nv">ResetTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Trip circuits for 5 seconds on failure spikes</span>
-<span class="w">    </span><span class="p">.</span><span class="nv">autoConnect</span><span class="p">()</span><span class="w">                   </span><span class="c1">-- Automatically authorize connecting clients</span>
+<span class="w">    </span><span class="p">.</span><span class="nv">ratelimit</span><span class="p">(</span><span class="mf">120</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">)</span><span class="w">                   </span><span class="c1">-- 120 calls per minute for each player</span>
+<span class="w">    </span><span class="p">.</span><span class="nv">threshold</span><span class="p">(</span><span class="mf">8192</span><span class="p">,</span><span class="w"> </span><span class="mf">32</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Payloads up to 8 KB, tables up to 32 levels deep</span>
+<span class="w">    </span><span class="p">.</span><span class="nv">circuitBreaker</span><span class="p">({</span><span class="w"> </span><span class="nv">ResetTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Stop calling what keeps failing, try again after 5 seconds</span>
+<span class="w">    </span><span class="p">.</span><span class="nv">replicateStatus</span><span class="p">()</span><span class="w">                    </span><span class="c1">-- Tell the caller why a call was refused</span>
+<span class="w">    </span><span class="p">.</span><span class="nv">autoConnect</span><span class="p">()</span><span class="w">                        </span><span class="c1">-- Accept players as soon as they join</span>
 
-<span class="c1">-- 2. Connect flags and moderation systems</span>
+<span class="c1">-- 2. Every refused call ends up here</span>
 <span class="nv">FortRoute</span><span class="p">.</span><span class="nv">OnPlayerFlagged</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">info</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s2">&quot;Player&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">info</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;flagged&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">LevelName</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;due to&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Reason</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="nv">info</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;flagged&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">info</span><span class="p">.</span><span class="nv">LevelName</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;on&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">info</span><span class="p">.</span><span class="nv">Route</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;due to&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">info</span><span class="p">.</span><span class="nv">Reason</span><span class="p">)</span>
 <span class="kr">end</span><span class="p">)</span>
 
-<span class="c1">-- 3. Define system middlewares and wildcards</span>
+<span class="c1">-- 3. One check for every route under Market</span>
 <span class="nv">FortRoute</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="s2">&quot;Market/*&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
-<span class="w">    </span><span class="c1">-- Middleware: Log Market requests</span>
-<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s2">&quot;Market request from&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;with arguments:&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
-<span class="kr">end</span><span class="p">)</span>
-
-<span class="c1">-- 4. Declare &amp; Configure Routes</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">PurchaseRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Market/Purchase&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;AsyncResponse&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">RateLimit</span><span class="p">(</span><span class="mf">5</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="p">)</span><span class="w">                </span><span class="c1">-- Route specific: Max 5 purchases per 10 seconds per client</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">Cooldown</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">             </span><span class="c1">-- 1.5s mandatory rest; &#39;true&#39; enables the spam reset penalty</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">Count</span><span class="p">(</span><span class="mf">50</span><span class="p">)</span><span class="w">                       </span><span class="c1">-- Hard cap at 50 purchases per player session</span>
-<span class="w">    </span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="s2">&quot;PurchaseOrder&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Bind PackIt schema for binary serialization</span>
-
-<span class="c1">-- 5. Attach Middleware &amp; Handlers</span>
-<span class="nv">PurchaseRoute</span><span class="p">:</span><span class="nc">Use</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">)</span>
-<span class="w">    </span><span class="c1">-- Middleware: Decorate request or validate custom state</span>
-<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">:</span><span class="nc">GetAttribute</span><span class="p">(</span><span class="s2">&quot;IsTradingUnlocked&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
-<span class="w">        </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">SetStatus</span><span class="p">(</span><span class="mf">403</span><span class="p">):</span><span class="nc">Fail</span><span class="p">(</span><span class="s2">&quot;Trading locked&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Aborts the chain</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">:</span><span class="nc">GetAttribute</span><span class="p">(</span><span class="s2">&quot;DataLoaded&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">        </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">SetStatus</span><span class="p">(</span><span class="mf">403</span><span class="p">):</span><span class="nc">Drop</span><span class="p">(</span><span class="s2">&quot;Data not loaded&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="kr">end</span>
-<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Next</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Next</span><span class="p">()</span><span class="w"> </span><span class="c1">-- Continue to the route</span>
 <span class="kr">end</span><span class="p">)</span>
 
-<span class="nv">PurchaseRoute</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="nv">orderData</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="nb">string</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="s2">&quot;[Transaction] Processing Item ID: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">orderData</span><span class="p">.</span><span class="nv">ItemId</span><span class="p">))</span>
-<span class="w">    </span><span class="c1">-- Resolve the Promise on the client seamlessly</span>
-<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Reply</span><span class="p">(</span><span class="nv">orderData</span><span class="p">.</span><span class="nv">ItemId</span><span class="p">)</span>
+<span class="c1">-- 4. The route and its limits</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">PurchaseRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Market/Purchase&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;AsyncResponse&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">ServerSchema</span><span class="p">(</span><span class="s2">&quot;PurchaseOrder&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Only valid orders, sent as a small buffer</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Threshold</span><span class="p">(</span><span class="mf">256</span><span class="p">)</span><span class="w">                </span><span class="c1">-- Orders are small</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">RateLimit</span><span class="p">(</span><span class="mf">20</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">)</span><span class="w">             </span><span class="c1">-- 20 purchases per minute</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Cooldown</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="w">                 </span><span class="c1">-- Half a second between two purchases</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Debounce</span><span class="p">()</span><span class="w">                    </span><span class="c1">-- One at a time: no double purchases</span>
+
+<span class="c1">-- 5. The handler: the order is already checked</span>
+<span class="nv">PurchaseRoute</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">req</span><span class="p">,</span><span class="w"> </span><span class="nv">order</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="nv">req</span><span class="p">.</span><span class="nv">Player</span><span class="p">.</span><span class="nv">Name</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;buys&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">order</span><span class="p">.</span><span class="nv">Quantity</span><span class="p">,</span><span class="w"> </span><span class="nv">order</span><span class="p">.</span><span class="nv">ItemId</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">req</span><span class="p">:</span><span class="nc">Reply</span><span class="p">(</span><span class="nv">order</span><span class="p">.</span><span class="nv">ItemId</span><span class="p">)</span>
 <span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
+<p>And the client:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">FortRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">FortRoute</span><span class="p">)</span>
+<span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">Schemas</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">res</span><span class="p">,</span><span class="w"> </span><span class="nv">itemId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FortRoute</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="s2">&quot;Market/Purchase&quot;</span><span class="p">):</span><span class="nc">Call</span><span class="p">({</span><span class="w"> </span><span class="nv">ItemId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Sword&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">})</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">res</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">    </span><span class="nf">warn</span><span class="p">(</span><span class="s2">&quot;Too soon, wait a moment&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Stopped by the client&#39;s own checks, nothing was sent</span>
+<span class="kr">elseif</span><span class="w"> </span><span class="nv">res</span><span class="p">.</span><span class="nv">Success</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s2">&quot;Bought&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">itemId</span><span class="p">)</span>
+<span class="kr">else</span>
+<span class="w">    </span><span class="nf">warn</span><span class="p">(</span><span class="s2">&quot;Refused with status&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">res</span><span class="p">.</span><span class="nv">Status</span><span class="p">)</span>
+<span class="kr">end</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Handlers and Arguments</p>
+<p>A function with fixed parameters only accepts calls with that many arguments. Middlewares that do not need them take <code>...</code>, as the one above.</p>
+</div>
 <hr />
 <h2 id="explore-the-documentation">Explore the Documentation</h2>
 <p>Dive into our comprehensive documentation suite and integration guides to master FortRoute:</p>
 <ul>
 <li><strong><a href="API/">API Reference</a></strong> — Complete module, route API, and signal specifications.</li>
 <li><strong><a href="Serialization/">Serialization &amp; Sanitization</a></strong> — Leveraging PackIt for binary schemas and rigorous data validation.</li>
+<li><strong><a href="Changelog/">Changelog</a></strong> — What changed in each version.</li>
 <li><strong><a href="Usages/">Code Samples &amp; Use Cases</a></strong> — Production-ready patterns for commerce systems, synchronization, and security monitoring.</li>
 </ul>
 
