@@ -4,7 +4,7 @@
 
 This project is currently in **Beta**. Please reach out to report bugs, request features or collaborate.
 
-**[Documentation](https://asec-team.github.io/FortRoute/)** | **[Download](https://github.com/ASEC-Team/FortRoute/releases/latest)** | **[Changelog](https://asec-team.github.io/FortRoute/Changelog/)**
+**[Documentation](https://asec-team.github.io/FortRoute/)** | **[Download](https://github.com/ASEC-Team/FortRoute/releases/latest)** | **[Changelog](https://asec-team.github.io/FortRoute/Changelog/)** | **[DevForum](https://devforum.roblox.com/t/fortroute-secure-express-like-networking-middlewares-rate-limits-schemas-and-more-intelligent-networking-pipelines/5051447)**
 
 ---
 
